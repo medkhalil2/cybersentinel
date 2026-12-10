@@ -105,42 +105,6 @@ CyberSentinel/
 └── docker-compose.yml
 ```
 
-## Getting Started
-
-### Prerequisites
-- Node.js 18+
-- MongoDB 6+
-- npm or yarn
-
-### Backend Setup
-```bash
-cd backend
-npm install
-cp .env.example .env
-# Edit .env with your configuration
-npm run dev
-```
-A fresh database gets an administrator and the built-in rules on first start (see `ADMIN_EMAIL` / `ADMIN_PASSWORD` in `.env.example`).
-
-### Frontend Setup
-```bash
-cd frontend
-npm install
-npm start
-```
-
-### Using Docker (self-hosting)
-```bash
-cp .env.example .env      # set MONGO_ROOT_PASSWORD and JWT_SECRET
-docker compose up -d --build
-docker compose logs app   # first-run admin password, if you did not set ADMIN_PASSWORD
-```
-Open http://localhost:3000. See [Deployment](docs/deployment.md) for HTTPS, proxies and backups.
-
-## Environment Variables
-
-See `backend/.env.example` for all required variables.
-
 ## Sample Data
 
 Synthetic authentication events are available in `sample-data/`:
@@ -192,7 +156,7 @@ Next:
 
 ## License
 
-MIT License - see LICENSE file for details.
+MIT License - released under the MIT License.
 
 ## Disclaimer
 
