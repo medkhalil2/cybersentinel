@@ -1,0 +1,45 @@
+{
+  "name": "cybersentinel-backend",
+  "version": "1.0.0",
+  "description": "CyberSentinel Express.js backend API",
+  "main": "src/app.js",
+  "type": "module",
+  "scripts": {
+    "start": "node src/app.js",
+    "dev": "node --watch src/app.js",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "lint": "eslint src/",
+    "db:seed": "node src/scripts/seed.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "mongoose": "^8.4.0",
+    "argon2": "^0.40.3",
+    "jsonwebtoken": "^9.0.2",
+    "cookie-parser": "^1.4.6",
+    "cors": "^2.8.5",
+    "helmet": "^7.1.0",
+    "express-rate-limit": "^7.4.0",
+    "zod": "^3.23.8",
+    "multer": "^1.4.5-lts.1",
+    "csv-parse": "^5.5.6",
+    "dotenv": "^16.4.5",
+    "winston": "^3.13.0",
+    "express-validator": "^7.1.0"
+  },
+  "devDependencies": {
+    "vitest": "^2.0.0",
+    "supertest": "^7.0.0",
+    "eslint": "^9.3.0",
+    "@types/node": "^20.14.0",
+    "@types/express": "^4.17.21",
+    "@types/jsonwebtoken": "^9.0.6",
+    "@types/cookie-parser": "^1.4.7",
+    "@types/cors": "^2.8.17",
+    "@types/multer": "^1.4.11"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

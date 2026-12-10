@@ -1,0 +1,16 @@
+timestamp,source,eventType,severity,username,sourceIp,hostname,message
+2026-01-15T08:23:45.123Z,linux-auth,authentication_failure,medium,john.doe,192.0.2.10,workstation-01,Failed password for john.doe from 192.0.2.10
+2026-01-15T08:24:12.456Z,linux-auth,authentication_failure,medium,john.doe,192.0.2.10,workstation-01,Failed password for john.doe from 192.0.2.10
+2026-01-15T08:24:58.789Z,linux-auth,authentication_failure,medium,john.doe,192.0.2.10,workstation-01,Failed password for john.doe from 192.0.2.10
+2026-01-15T08:25:33.012Z,linux-auth,authentication_failure,medium,john.doe,192.0.2.10,workstation-01,Failed password for john.doe from 192.0.2.10
+2026-01-15T08:26:10.345Z,linux-auth,authentication_failure,medium,john.doe,192.0.2.10,workstation-01,Failed password for john.doe from 192.0.2.10
+2026-01-15T08:27:45.678Z,linux-auth,authentication_success,low,john.doe,192.0.2.10,workstation-01,Accepted password for john.doe from 192.0.2.10
+2026-01-15T09:15:22.111Z,linux-auth,authentication_failure,medium,jane.smith,192.0.2.25,laptop-05,Failed password for jane.smith from 192.0.2.25
+2026-01-15T09:16:01.222Z,linux-auth,authentication_failure,medium,jane.smith,192.0.2.25,laptop-05,Failed password for jane.smith from 192.0.2.25
+2026-01-15T09:16:45.333Z,linux-auth,authentication_failure,medium,jane.smith,192.0.2.25,laptop-05,Failed password for jane.smith from 192.0.2.25
+2026-01-15T10:30:00.000Z,linux-auth,authentication_failure,medium,admin,192.0.2.100,server-01,Failed password for admin from 192.0.2.100
+2026-01-15T10:30:45.000Z,linux-auth,authentication_failure,medium,admin,192.0.2.100,server-01,Failed password for admin from 192.0.2.100
+2026-01-15T10:31:30.000Z,linux-auth,authentication_failure,medium,admin,192.0.2.100,server-01,Failed password for admin from 192.0.2.100
+2026-01-15T10:32:15.000Z,linux-auth,authentication_failure,medium,admin,192.0.2.100,server-01,Failed password for admin from 192.0.2.100
+2026-01-15T10:33:00.000Z,linux-auth,authentication_failure,medium,admin,192.0.2.100,server-01,Failed password for admin from 192.0.2.100
+2026-01-15T10:33:45.000Z,linux-auth,authentication_failure,medium,admin,192.0.2.100,server-01,Failed password for admin from 192.0.2.100

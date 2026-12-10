@@ -1,0 +1,92 @@
+// Built-in detection rules, installed on first start and by the dev seed script.
+export const DEFAULT_RULES = [
+  {
+    name: 'Repeated Authentication Failures',
+    detector: 'repeated_failures',
+    description: 'Detects 5 or more failed authentication attempts for the same account or source IP within 10 minutes',
+    eventType: 'authentication_failure',
+    conditions: {
+      threshold: 5,
+      windowMinutes: 10,
+    },
+    severity: 'high',
+    enabled: true,
+    investigationNotes: 'Check if affected accounts belong to legitimate users. Review source IPs against threat intelligence. Look for successful logins following failures. Consider temporary account lockout if attack confirmed.',
+  },
+  {
+    name: 'Successful Login After Repeated Failures',
+    detector: 'success_after_failures',
+    description: 'Detects a successful login following 3 or more failed attempts for the same account or source IP within 15 minutes',
+    eventType: 'authentication_success',
+    conditions: {
+      threshold: 3,
+      windowMinutes: 15,
+    },
+    severity: 'high',
+    enabled: true,
+    investigationNotes: 'Verify the successful login was expected by the account owner. Check for subsequent suspicious activity. Review session activity after login. Correlate with other alerts for same account/IP.',
+  },
+  {
+    name: 'Unusual Login Time',
+    detector: 'unusual_login_time',
+    description: 'Flags authentication activity outside normal business hours (08:00-18:00 UTC)',
+    eventType: 'authentication_success',
+    conditions: {
+      timeRange: {
+        start: '08:00',
+        end: '18:00',
+        timezone: 'UTC',
+      },
+    },
+    severity: 'medium',
+    enabled: true,
+    investigationNotes: 'Confirm if the user typically works during these hours. Check for VPN or remote access patterns. Verify with the user if the activity was legitimate. Consider time zone differences for remote workers.',
+  },
+  {
+    name: 'Disabled Account Activity',
+    detector: 'disabled_account_activity',
+    description: 'Detects authentication attempts involving disabled or locked accounts',
+    eventType: 'authentication_failure',
+    conditions: {
+      disabledIndicators: ['disabled', 'locked', 'deactivated', 'suspended'],
+    },
+    severity: 'high',
+    enabled: true,
+    investigationNotes: 'Verify account status in identity management system. Check if account was recently re-enabled. Investigate source IP for unauthorized access attempts. Review for privilege escalation attempts.',
+  },
+  {
+    name: 'Unusual Event Volume',
+    detector: 'unusual_volume',
+    description: 'Detects sources producing unusually high number of events (100+ events in 5 minutes)',
+    eventType: 'authentication_failure',
+    conditions: {
+      threshold: 100,
+      windowMinutes: 5,
+    },
+    severity: 'medium',
+    enabled: true,
+    investigationNotes: 'Identify source of volume spike. Check for log forwarding issues. Verify if new data source was added. Look for DoS or scanning activity.',
+  },
+  {
+    name: 'Privileged Account Change',
+    detector: 'privileged_change',
+    description: 'Flags changes to privileged accounts or permissions',
+    eventType: 'privilege_escalation',
+    conditions: {
+      privilegedKeywords: ['admin', 'root', 'administrator', 'sudo', 'privilege', 'role'],
+    },
+    severity: 'high',
+    enabled: true,
+    investigationNotes: 'Verify change was authorized through change management. Check requestor and approval chain. Review new permissions for least privilege. Monitor for subsequent suspicious activity.',
+  },
+  {
+    name: 'New Source for Account',
+    detector: 'new_source',
+    description: 'Detects accounts authenticating from previously unseen source IPs or hostnames',
+    eventType: 'authentication_success',
+    conditions: {},
+    severity: 'medium',
+    enabled: true,
+    investigationNotes: 'Verify if user is traveling or using new device. Check if source IP is corporate VPN or known proxy. Confirm with user if activity was expected. Review for credential theft or account sharing.',
+  },
+];

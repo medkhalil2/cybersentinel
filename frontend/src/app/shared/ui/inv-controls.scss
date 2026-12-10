@@ -1,0 +1,158 @@
+// Flat controls shared by the incidents, events and reports pages (dir-2 triage workspace).
+// Tokens only: works in both the dark and the light theme.
+
+:host {
+  --inv-control-h: 32px;
+  color: var(--fg-primary);
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: -2px;
+}
+
+// ---- Buttons --------------------------------------------------------------
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: var(--inv-control-h);
+  padding: 0 12px;
+  border: 1px solid var(--border-secondary);
+  border-radius: var(--radius-button);
+  background: var(--bg-tertiary);
+  color: var(--fg-primary);
+  font-weight: 500;
+  white-space: nowrap;
+
+  &:hover:not(:disabled) { background: var(--bg-hover); }
+  &:disabled { color: var(--fg-muted); cursor: default; opacity: 0.7; }
+
+  &.tall { height: 36px; justify-content: flex-start; }
+
+  &.primary {
+    background: var(--accent-primary);
+    border-color: var(--accent-primary);
+    color: var(--fg-inverse);
+    font-weight: 600;
+    &:hover:not(:disabled) { background: var(--accent-secondary); border-color: var(--accent-secondary); }
+    &:disabled { background: var(--bg-hover); border-color: var(--border-secondary); color: var(--fg-muted); opacity: 1; }
+  }
+
+  &.quiet { border-color: transparent; background: transparent; color: var(--fg-secondary); &:hover:not(:disabled) { background: var(--bg-tertiary); color: var(--fg-primary); } }
+}
+
+.icon-btn {
+  display: inline-grid;
+  place-items: center;
+  width: var(--inv-control-h);
+  height: var(--inv-control-h);
+  border-radius: var(--radius-button);
+  color: var(--fg-secondary);
+  &:hover:not(:disabled) { background: var(--bg-hover); color: var(--fg-primary); }
+  &:disabled { opacity: 0.35; cursor: default; }
+}
+
+// ---- Fields ----------------------------------------------------------------
+.field,
+select.field,
+textarea.field {
+  height: var(--inv-control-h);
+  min-width: 0;
+  padding: 0 10px;
+  border: 1px solid var(--border-secondary);
+  border-radius: var(--radius-input);
+  background: var(--bg-secondary);
+  color: var(--fg-primary);
+  font: inherit;
+  &::placeholder { color: var(--fg-muted); }
+  &:hover { background: var(--bg-tertiary); }
+  &:focus-visible { outline: 2px solid var(--accent-primary); outline-offset: -1px; }
+}
+
+select.field { padding-right: 6px; cursor: pointer; option { background: var(--bg-tertiary); color: var(--fg-primary); } }
+
+textarea.field {
+  height: auto;
+  padding: 8px 10px;
+  resize: vertical;
+  line-height: 1.5;
+}
+
+.field-label {
+  display: grid;
+  gap: 4px;
+  color: var(--fg-muted);
+  font-size: 12px;
+}
+
+.search {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  svg { position: absolute; left: 9px; color: var(--fg-muted); pointer-events: none; }
+  .field { padding-left: 30px; width: 100%; }
+}
+
+.date {
+  display: inline-flex;
+  align-items: center;
+  .field { width: 118px; padding-right: 0; border-right: 0; border-radius: var(--radius-input) 0 0 var(--radius-input); }
+  .toggle {
+    display: grid; place-items: center; height: var(--inv-control-h); width: 32px;
+    border: 1px solid var(--border-secondary); border-left: 0; border-radius: 0 var(--radius-input) var(--radius-input) 0;
+    background: var(--bg-secondary); color: var(--fg-secondary);
+    &:hover { background: var(--bg-tertiary); color: var(--fg-primary); }
+  }
+}
+
+kbd {
+  display: inline-block;
+  min-width: 22px;
+  padding: 1px 6px;
+  border: 1px solid var(--border-secondary);
+  border-radius: 4px;
+  background: var(--bg-tertiary);
+  color: var(--fg-secondary);
+  font: 500 12px var(--font-mono);
+  text-align: center;
+}
+
+// ---- Misc ------------------------------------------------------------------
+.sev-word { color: var(--fg-secondary); font-weight: 500; }
+
+.state {
+  display: grid;
+  place-items: center;
+  gap: 4px;
+  padding: 48px 24px;
+  color: var(--fg-secondary);
+  text-align: center;
+  strong { color: var(--fg-primary); font-weight: 600; }
+}

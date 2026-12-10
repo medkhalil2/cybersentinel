@@ -1,0 +1,397 @@
+<form class="bar" [formGroup]="filterForm" role="search" aria-label="Filter incidents" (submit)="$event.preventDefault()">
+  <div class="search">
+    <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="4.2"/><path d="m10.2 10.2 3 3"/></svg>
+    <input class="field" type="search" formControlName="search" placeholder="Search incidents" aria-label="Search incidents" />
+  </div>
+  <select class="field" formControlName="status" aria-label="Status">
+    <option value="">All statuses</option>
+    @for (s of statusOrder; track s) { <option [value]="s">{{ humanize(s) }}</option> }
+  </select>
+  <select class="field" formControlName="severity" aria-label="Severity">
+    <option value="">All severities</option>
+    @for (s of severities; track s) { <option [value]="s">{{ humanize(s) }}</option> }
+  </select>
+  <select class="field" formControlName="assignedTo" aria-label="Assigned to">
+    <option value="">Anyone</option>
+    <option value="me">Assigned to me</option>
+    <option value="unassigned">Unassigned</option>
+  </select>
+  <select class="field" formControlName="sort" aria-label="Sort by">
+    <option value="newest">Newest first</option>
+    <option value="oldest">Oldest first</option>
+    <option value="updated">Recently updated</option>
+    <option value="title">Title A to Z</option>
+  </select>
+  <span class="date">
+    <input class="field mono" formControlName="startDate" [matDatepicker]="startPicker" placeholder="From" aria-label="Created from" />
+    <button type="button" class="toggle" (click)="startPicker.open()" aria-label="Open start date picker">
+      <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="3.5" width="11" height="10" rx="1.5"/><path d="M2.5 6.5h11M5.5 2v3M10.5 2v3"/></svg>
+    </button>
+    <mat-datepicker #startPicker></mat-datepicker>
+  </span>
+  <span class="date">
+    <input class="field mono" formControlName="endDate" [matDatepicker]="endPicker" placeholder="To" aria-label="Created to" />
+    <button type="button" class="toggle" (click)="endPicker.open()" aria-label="Open end date picker">
+      <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="3.5" width="11" height="10" rx="1.5"/><path d="M2.5 6.5h11M5.5 2v3M10.5 2v3"/></svg>
+    </button>
+    <mat-datepicker #endPicker></mat-datepicker>
+  </span>
+  @if (filtersActive) {
+    <button type="button" class="btn quiet" (click)="clearFilters()">Clear filters</button>
+  }
+  <span class="grow"></span>
+  @if (canManage()) {
+    <button type="button" class="btn primary" (click)="startCreate()">
+      <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg>
+      New incident
+    </button>
+  }
+</form>
+
+<div class="work">
+  <!-- ===== Queue ===== -->
+  <section class="queue" aria-label="Incident queue">
+    @if (statLine().length) {
+      <p class="summary">
+        @for (s of statLine(); track s.label) {
+          <span><b class="mono">{{ s.n }}</b> {{ s.label }}</span>
+        }
+      </p>
+    }
+
+    <div class="qlist" role="listbox" aria-label="Incidents" [attr.aria-busy]="isLoading()">
+      @if (isLoading() && !incidents().length) {
+        <p class="qmsg">Loading incidents...</p>
+      } @else if (!order().length) {
+        <div class="qmsg">
+          <strong>No incidents found</strong>
+          <span>{{ filtersActive ? 'Adjust or clear the filters.' : 'Create one from the alerts that belong together.' }}</span>
+        </div>
+      }
+      @for (g of groups(); track g.status) {
+        <div class="grp" role="presentation">
+          <app-inv-glyph [value]="g.status" [size]="14" />
+          <span class="gname">{{ humanize(g.status) }}</span>
+          <span class="gcount mono">{{ g.items.length }}</span>
+        </div>
+        @for (i of g.items; track i._id) {
+          <button type="button" class="row" role="option" [attr.aria-selected]="i._id === selectedId()" (click)="select(i._id)">
+            <span class="g"><app-inv-glyph [value]="i.severity" [size]="14" /></span>
+            <span class="t">{{ i.title }}</span>
+            <span class="cnt mono">{{ alertCount(i) }}</span>
+            <span class="sub">
+              <span class="sv">{{ humanize(i.severity) }}</span>
+              <span><span class="mono">{{ formatAge(i.createdAt) }}</span> ago</span>
+              <span class="rt">{{ alertCount(i) === 1 ? 'alert' : 'alerts' }}</span>
+            </span>
+          </button>
+        }
+      }
+    </div>
+
+    <div class="qfoot">
+      <div class="pager" aria-label="Pagination">
+        <label class="size">
+          <span class="sr-only">Incidents per page</span>
+          <select class="field" [value]="pageSize()" (change)="setPageSize($any($event.target).value)">
+            @for (n of pageSizes; track n) { <option [value]="n" [selected]="n === pageSize()">{{ n }} per page</option> }
+          </select>
+        </label>
+        <span class="range mono">{{ pageStart() }}-{{ pageEnd() }} of {{ totalIncidents() }}</span>
+        <button type="button" class="icon-btn" aria-label="Previous page" [disabled]="currentPage() === 1 || isLoading()" (click)="setPage(-1)">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 4-4 4 4 4"/></svg>
+        </button>
+        <button type="button" class="icon-btn" aria-label="Next page" [disabled]="!hasNextPage() || isLoading()" (click)="setPage(1)">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 4 4 4-4 4"/></svg>
+        </button>
+      </div>
+      <div class="legend">
+        @for (s of severities; track s) {
+          <span><app-inv-glyph [value]="s" [size]="12" />{{ humanize(s) }}</span>
+        }
+      </div>
+      <div class="hint"><kbd>j</kbd> <kbd>k</kbd> or <kbd>&uarr;</kbd> <kbd>&darr;</kbd> move through the queue</div>
+    </div>
+  </section>
+
+  <!-- ===== Detail ===== -->
+  <section class="detail" aria-label="Incident detail" aria-live="polite">
+    @if (creating()) {
+      <div class="dh">
+        <strong>New incident</strong>
+        <button type="button" class="btn quiet" style="margin-left: auto" (click)="cancelCreate()">Cancel</button>
+      </div>
+      <form class="create" [formGroup]="createForm" (ngSubmit)="submitCreate()">
+        <label class="fl">
+          <span>Title</span>
+          <input class="field" formControlName="title" maxlength="200" placeholder="What happened, in one line" />
+          @if (createForm.controls.title.touched && createForm.controls.title.invalid) {
+            <span class="err">Title needs at least 5 characters.</span>
+          }
+        </label>
+        <label class="fl">
+          <span>Description</span>
+          <textarea class="field" formControlName="description" rows="5" maxlength="5000" placeholder="Scope, impact and what you know so far"></textarea>
+          @if (createForm.controls.description.touched && createForm.controls.description.invalid) {
+            <span class="err">Description needs at least 10 characters.</span>
+          }
+        </label>
+        <label class="fl narrow">
+          <span>Severity</span>
+          <select class="field" formControlName="severity">
+            @for (s of severities; track s) { <option [value]="s">{{ humanize(s) }}</option> }
+          </select>
+        </label>
+        <div class="fl">
+          <span>Related alerts <em>({{ createAlertIds().length }} selected, optional)</em></span>
+          <app-incident-alert-picker [(selected)]="createAlertIds" />
+        </div>
+        <div class="create-actions">
+          <button type="submit" class="btn primary" [disabled]="saving()">Create incident</button>
+          <button type="button" class="btn" (click)="cancelCreate()">Cancel</button>
+        </div>
+      </form>
+    } @else if (detail()) {
+      @let d = detail()!;
+      <div class="dh">
+        <div class="pg">
+          <button type="button" class="icon-btn" aria-label="Previous incident" [disabled]="position() <= 0" (click)="step(-1)">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 10 4-4 4 4"/></svg>
+          </button>
+          <button type="button" class="icon-btn" aria-label="Next incident" [disabled]="position() < 0 || position() >= order().length - 1" (click)="step(1)">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>
+          </button>
+          @if (position() >= 0) {
+            <span class="pos mono"><b>{{ position() + 1 }}</b> / {{ order().length }}</span>
+          }
+        </div>
+        <span class="id mono">{{ d._id }}</span>
+      </div>
+
+      <div class="dbody">
+        <div class="col">
+          <h2 class="title">{{ d.title }}</h2>
+          <div class="tags">
+            <span class="chip"><app-inv-glyph [value]="d.severity" [size]="13" />{{ humanize(d.severity) }} severity</span>
+            <span class="chip"><app-inv-glyph [value]="d.status" [size]="13" />{{ humanize(d.status) }}</span>
+            <span class="chip mono plain">{{ alertCount(d) }} {{ alertCount(d) === 1 ? 'alert' : 'alerts' }}</span>
+          </div>
+
+          <p class="desc">{{ d.description }}</p>
+
+          <!-- Related alerts -->
+          <section class="sec">
+            <div class="sh">
+              <h3>Related alerts</h3>
+              <span class="note mono">{{ relatedAlerts().length }}</span>
+              @if (canManage() && !addingAlerts()) {
+                <button type="button" class="btn" style="margin-left: auto" (click)="addingAlerts.set(true)">Add alerts</button>
+              }
+            </div>
+            @if (addingAlerts()) {
+              <div class="adder">
+                <app-incident-alert-picker [exclude]="relatedAlertIds()" [(selected)]="alertsToAdd" />
+                <div class="adder-actions">
+                  <button type="button" class="btn primary" [disabled]="!alertsToAdd().length || saving()" (click)="confirmAddAlerts()">
+                    Add {{ alertsToAdd().length || '' }} selected
+                  </button>
+                  <button type="button" class="btn" (click)="addingAlerts.set(false); alertsToAdd.set([])">Cancel</button>
+                </div>
+              </div>
+            }
+            @if (relatedAlerts().length) {
+              <ul class="alerts">
+                <li class="ahead" aria-hidden="true"><span></span><span>Alert</span><span>Status</span><span>First seen UTC</span><span></span></li>
+                @for (a of relatedAlerts(); track a._id) {
+                  <li class="arow">
+                    <app-inv-glyph [value]="a.severity" [size]="14" />
+                    <span class="atitle"><span>{{ a.title }}</span><span class="sev-word">{{ humanize(a.severity) }}</span></span>
+                    <span class="astatus"><app-inv-glyph [value]="a.status" [size]="13" />{{ humanize(a.status) }}</span>
+                    <span class="mono when">{{ formatUtc(a.firstSeen) }}</span>
+                    @if (canManage()) {
+                      <button type="button" class="icon-btn" [attr.aria-label]="'Remove alert ' + a.title" [disabled]="saving()" (click)="removeAlert(a._id)">
+                        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="m4 4 8 8M12 4l-8 8"/></svg>
+                      </button>
+                    } @else { <span></span> }
+                  </li>
+                }
+              </ul>
+            } @else if (!addingAlerts()) {
+              <p class="empty">No alerts are linked to this incident.</p>
+            }
+          </section>
+
+          <!-- AI summary -->
+          <section class="sec">
+            <div class="sh">
+              <h3>AI summary</h3>
+              @if (aiSource(); as src) {
+                <span class="chip small">{{ src === 'ai' ? 'AI generated' : 'Template (AI not configured)' }}</span>
+              }
+              @if (d.aiGeneratedAt && aiSource()) {
+                <span class="note mono">{{ formatUtc(d.aiGeneratedAt) }} UTC</span>
+              }
+              @if (canManage()) {
+                <button type="button" class="btn" style="margin-left: auto" [disabled]="aiLoading()" (click)="generateSummary()">
+                  {{ aiLoading() ? 'Generating...' : d.aiSummary ? 'Regenerate' : 'Generate' }}
+                </button>
+              }
+            </div>
+            @if (d.aiSummary) {
+              <div class="md">
+                @for (b of aiBlocks(); track $index) {
+                  @switch (b.kind) {
+                    @case ('h') { <h4>@for (p of b.parts; track $index) { {{ p.text }} }</h4> }
+                    @case ('li') {
+                      <p class="li">
+                        @for (p of b.parts; track $index) {
+                          @switch (p.style) {
+                            @case ('b') { <strong>{{ p.text }}</strong> }
+                            @case ('i') { <em>{{ p.text }}</em> }
+                            @case ('c') { <code class="mono">{{ p.text }}</code> }
+                            @default { {{ p.text }} }
+                          }
+                        }
+                      </p>
+                    }
+                    @default {
+                      <p>
+                        @for (p of b.parts; track $index) {
+                          @switch (p.style) {
+                            @case ('b') { <strong>{{ p.text }}</strong> }
+                            @case ('i') { <em>{{ p.text }}</em> }
+                            @case ('c') { <code class="mono">{{ p.text }}</code> }
+                            @default { {{ p.text }} }
+                          }
+                        }
+                      </p>
+                    }
+                  }
+                }
+              </div>
+              <p class="foot">Advisory only. A person reviews and signs off every summary.</p>
+            } @else {
+              <p class="empty">No summary yet.{{ canManage() ? ' Generate one from the linked alerts and timeline.' : '' }}</p>
+            }
+          </section>
+
+          <!-- Resolution -->
+          @if (d.resolutionSummary || (d.status === 'resolved' && canManage())) {
+            <section class="sec">
+              <div class="sh"><h3>Resolution summary</h3></div>
+              @if (d.resolutionSummary && resolutionDraft() === null) {
+                <p class="desc">{{ d.resolutionSummary }}</p>
+                @if (canManage()) {
+                  <button type="button" class="btn" (click)="resolutionDraft.set(d.resolutionSummary || '')">Edit</button>
+                }
+              } @else if (canManage()) {
+                <textarea class="field" rows="3" maxlength="5000" aria-label="Resolution summary" placeholder="How was it resolved, and what changed?"
+                          [value]="resolutionDraft() ?? ''" (input)="resolutionDraft.set($any($event.target).value)"></textarea>
+                <div class="inline-actions">
+                  <button type="button" class="btn primary" [disabled]="!(resolutionDraft() ?? '').trim() || saving()" (click)="saveResolution()">Save</button>
+                  @if (d.resolutionSummary) { <button type="button" class="btn" (click)="resolutionDraft.set(null)">Cancel</button> }
+                </div>
+              }
+            </section>
+          }
+
+          <!-- Notes -->
+          <section class="sec">
+            <div class="sh"><h3>Notes</h3><span class="note mono">{{ notes().length }}</span></div>
+            @if (canManage()) {
+              <textarea class="field" rows="3" maxlength="2000" aria-label="Add investigation note" placeholder="Add an investigation note"
+                        [value]="newNote()" (input)="newNote.set($any($event.target).value)"></textarea>
+              <div class="inline-actions">
+                <button type="button" class="btn primary" [disabled]="!newNote().trim() || noteLoading()" (click)="addNote()">
+                  {{ noteLoading() ? 'Adding...' : 'Add note' }}
+                </button>
+              </div>
+            }
+            @if (notes().length) {
+              <ul class="notes">
+                @for (n of notes(); track n.timestamp + $index) {
+                  <li>
+                    <div class="nmeta"><b>{{ actorName(n.performedBy) }}</b><span class="mono">{{ formatUtc(n.timestamp) }} UTC</span></div>
+                    <p>{{ n.details }}</p>
+                  </li>
+                }
+              </ul>
+            } @else {
+              <p class="empty">No investigation notes yet.</p>
+            }
+          </section>
+
+          <!-- Timeline -->
+          <section class="sec">
+            <div class="sh"><h3>Timeline</h3><span class="note">{{ activity().length }} {{ activity().length === 1 ? 'entry' : 'entries' }}, newest first</span></div>
+            @if (activity().length) {
+              <ol class="tl">
+                @for (t of activity(); track t.timestamp + $index; let last = $last) {
+                  <li [class.last]="last">
+                    <span class="dot" aria-hidden="true"></span>
+                    <div>
+                      <div class="l1"><span class="tm mono">{{ formatUtc(t.timestamp) }}</span><span class="ty">{{ humanize(t.action) }}</span><span class="by">{{ actorName(t.performedBy) }}</span></div>
+                      @if (t.details) { <div class="msg">{{ t.details }}</div> }
+                    </div>
+                  </li>
+                }
+              </ol>
+            } @else {
+              <p class="empty">No timeline entries.</p>
+            }
+          </section>
+        </div>
+
+        <aside class="props" aria-label="Properties">
+          <dl>
+            <div class="pr">
+              <dt>Status</dt>
+              <dd>
+                <app-inv-glyph [value]="d.status" [size]="14" />
+                @if (canManage()) {
+                  <select class="field flat" aria-label="Status" [disabled]="saving()" (change)="setStatus($any($event.target).value)">
+                    @for (s of statusOrder; track s) { <option [value]="s" [selected]="s === d.status">{{ humanize(s) }}</option> }
+                  </select>
+                } @else { {{ humanize(d.status) }} }
+              </dd>
+            </div>
+            <div class="pr"><dt>Severity</dt><dd><app-inv-glyph [value]="d.severity" [size]="14" />{{ humanize(d.severity) }}</dd></div>
+            <div class="pr">
+              <dt>Assignee</dt>
+              <dd>
+                @if (canManage()) {
+                  <select class="field flat" aria-label="Assignee" [disabled]="saving()" (change)="setAssignee($any($event.target).value)">
+                    @for (a of assignees(); track a.id) { <option [value]="a.id" [selected]="a.id === assigneeId(d)">{{ a.name }}</option> }
+                  </select>
+                } @else { {{ assigneeName(d) || 'Unassigned' }} }
+              </dd>
+            </div>
+            <div class="pr"><dt>Alerts linked</dt><dd class="mono">{{ alertCount(d) }}</dd></div>
+            <div class="pr"><dt>Created</dt><dd class="mono">{{ formatUtc(d.createdAt) }} UTC</dd></div>
+            <div class="pr"><dt>Updated</dt><dd class="mono">{{ formatUtc(d.updatedAt) }} UTC</dd></div>
+            @if (d.closedAt) { <div class="pr"><dt>Closed</dt><dd class="mono">{{ formatUtc(d.closedAt) }} UTC</dd></div> }
+          </dl>
+          @if (canManage()) {
+            <div class="acts">
+              <button type="button" class="btn tall primary" [disabled]="d.status === 'under_investigation' || saving()" (click)="setStatus('under_investigation')">
+                <app-inv-glyph [value]="'under_investigation'" [size]="14" />Start investigation
+              </button>
+              <button type="button" class="btn tall" [disabled]="d.status === 'contained' || saving()" (click)="setStatus('contained')">
+                <app-inv-glyph [value]="'contained'" [size]="14" />Mark contained
+              </button>
+              <button type="button" class="btn tall" [disabled]="d.status === 'resolved' || saving()" (click)="setStatus('resolved')">
+                <app-inv-glyph [value]="'resolved'" [size]="14" />Resolve
+              </button>
+            </div>
+          }
+        </aside>
+      </div>
+    } @else if (detailLoading()) {
+      <div class="state"><p>Loading incident...</p></div>
+    } @else if (detailMissing()) {
+      <div class="state"><strong>Incident not found</strong><span>It may have been removed. Pick another from the queue.</span></div>
+    } @else {
+      <div class="state"><strong>No incident selected</strong><span>Pick an incident from the queue{{ canManage() ? ' or create a new one' : '' }}.</span></div>
+    }
+  </section>
+</div>

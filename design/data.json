@@ -1,0 +1,1698 @@
+{
+ "generatedFrom": "live API, e2e database",
+ "summary": {
+  "summary": {
+   "totalEvents": 1765,
+   "totalAlerts": 7,
+   "criticalAlerts": 0,
+   "highAlerts": 4,
+   "openIncidents": 1,
+   "activeRules": 6
+  },
+  "alertsBySeverity": {
+   "high": 4,
+   "medium": 3
+  },
+  "eventsByType": [
+   {
+    "eventType": "authentication_success",
+    "count": 586
+   },
+   {
+    "eventType": "authentication_failure",
+    "count": 450
+   },
+   {
+    "eventType": "process_start",
+    "count": 371
+   },
+   {
+    "eventType": "file_access",
+    "count": 358
+   }
+  ],
+  "alertsOverTime": [
+   {
+    "date": "2026-01-15",
+    "count": 5
+   },
+   {
+    "date": "2026-01-18",
+    "count": 2
+   }
+  ],
+  "topRules": [
+   {
+    "_id": "6b113d862dc9fc8ba7527e5a",
+    "count": 2,
+    "name": "Successful Login After Repeated Failures",
+    "severity": "high"
+   },
+   {
+    "_id": "6b113d862dc9fc8ba7527e5b",
+    "count": 2,
+    "name": "Unusual Login Time",
+    "severity": "medium"
+   },
+   {
+    "_id": "6b113d862dc9fc8ba7527e59",
+    "count": 2,
+    "name": "Repeated Authentication Failures",
+    "severity": "high"
+   },
+   {
+    "_id": "6b113d862dc9fc8ba7527e5f",
+    "count": 1,
+    "name": "New Source for Account",
+    "severity": "medium"
+   }
+  ],
+  "recentImports": [
+   {
+    "_id": "6b113d8e2dc9fc8ba7527efe",
+    "filename": "comprehensive-mixed.jsonl",
+    "sourceType": "jsonl",
+    "totalRecords": 1685,
+    "acceptedRecords": 1685,
+    "rejectedRecords": 0,
+    "status": "completed",
+    "createdAt": "2026-12-03T09:59:42.312Z"
+   },
+   {
+    "_id": "6b113d8e2dc9fc8ba7527e95",
+    "filename": "brute-force-attack.jsonl",
+    "sourceType": "jsonl",
+    "totalRecords": 80,
+    "acceptedRecords": 80,
+    "rejectedRecords": 0,
+    "status": "completed",
+    "createdAt": "2026-12-03T09:59:42.054Z"
+   }
+  ]
+ },
+ "alerts": [
+  {
+   "id": "6b113d8f2dc9fc8ba752859f",
+   "title": "Successful Login After Repeated Failures",
+   "severity": "high",
+   "status": "investigating",
+   "rule": "Successful Login After Repeated Failures",
+   "firstSeen": "2026-01-18T03:40:00.000Z",
+   "lastSeen": "2026-01-18T03:55:00.000Z",
+   "eventCount": 6,
+   "evidence": [
+    {
+     "t": "2026-01-18T03:55:00.000Z",
+     "type": "authentication_success",
+     "user": "admin",
+     "ip": "198.51.100.200",
+     "host": "server-01",
+     "msg": "Accepted password for admin from 198.51.100.200"
+    },
+    {
+     "t": "2026-01-18T03:42:00.000Z",
+     "type": "authentication_failure",
+     "user": "admin",
+     "ip": "198.51.100.200",
+     "host": "server-01",
+     "msg": "Failed password for admin from 198.51.100.200"
+    },
+    {
+     "t": "2026-01-18T03:44:00.000Z",
+     "type": "authentication_failure",
+     "user": "admin",
+     "ip": "198.51.100.200",
+     "host": "server-01",
+     "msg": "Failed password for admin from 198.51.100.200"
+    },
+    {
+     "t": "2026-01-18T03:46:00.000Z",
+     "type": "authentication_failure",
+     "user": "admin",
+     "ip": "198.51.100.200",
+     "host": "server-01",
+     "msg": "Failed password for admin from 198.51.100.200"
+    },
+    {
+     "t": "2026-01-18T03:48:00.000Z",
+     "type": "authentication_failure",
+     "user": "admin",
+     "ip": "198.51.100.200",
+     "host": "server-01",
+     "msg": "Failed password for admin from 198.51.100.200"
+    },
+    {
+     "t": "2026-01-18T03:40:00.000Z",
+     "type": "authentication_failure",
+     "user": "admin",
+     "ip": "198.51.100.200",
+     "host": "server-01",
+     "msg": "Failed password for admin from 198.51.100.200"
+    }
+   ],
+   "description": "Detects a successful login following 3 or more failed attempts for the same account or source IP within 15 minutes"
+  },
+  {
+   "id": "6b113d8f2dc9fc8ba752859b",
+   "title": "Repeated Authentication Failures",
+   "severity": "high",
+   "status": "new",
+   "rule": "Repeated Authentication Failures",
+   "firstSeen": "2026-01-18T03:00:00.000Z",
+   "lastSeen": "2026-01-18T03:10:00.000Z",
+   "eventCount": 6,
+   "evidence": [
+    {
+     "t": "2026-01-18T03:00:00.000Z",
+     "type": "authentication_failure",
+     "user": "admin",
+     "ip": "198.51.100.200",
+     "host": "server-01",
+     "msg": "Failed password for admin from 198.51.100.200"
+    },
+    {
+     "t": "2026-01-18T03:02:00.000Z",
+     "type": "authentication_failure",
+     "user": "admin",
+     "ip": "198.51.100.200",
+     "host": "server-01",
+     "msg": "Failed password for admin from 198.51.100.200"
+    },
+    {
+     "t": "2026-01-18T03:04:00.000Z",
+     "type": "authentication_failure",
+     "user": "admin",
+     "ip": "198.51.100.200",
+     "host": "server-01",
+     "msg": "Failed password for admin from 198.51.100.200"
+    },
+    {
+     "t": "2026-01-18T03:06:00.000Z",
+     "type": "authentication_failure",
+     "user": "admin",
+     "ip": "198.51.100.200",
+     "host": "server-01",
+     "msg": "Failed password for admin from 198.51.100.200"
+    },
+    {
+     "t": "2026-01-18T03:08:00.000Z",
+     "type": "authentication_failure",
+     "user": "admin",
+     "ip": "198.51.100.200",
+     "host": "server-01",
+     "msg": "Failed password for admin from 198.51.100.200"
+    },
+    {
+     "t": "2026-01-18T03:10:00.000Z",
+     "type": "authentication_failure",
+     "user": "admin",
+     "ip": "198.51.100.200",
+     "host": "server-01",
+     "msg": "Failed password for admin from 198.51.100.200"
+    }
+   ],
+   "description": "Detects 5 or more failed authentication attempts for the same account or source IP within 10 minutes"
+  },
+  {
+   "id": "6b113d8e2dc9fc8ba7527ef5",
+   "title": "Unusual Login Time",
+   "severity": "medium",
+   "status": "new",
+   "rule": "Unusual Login Time",
+   "firstSeen": "2026-01-15T20:03:00.000Z",
+   "lastSeen": "2026-01-15T20:09:00.000Z",
+   "eventCount": 3,
+   "evidence": [
+    {
+     "t": "2026-01-15T20:03:00.000Z",
+     "type": "authentication_success",
+     "user": "bob.chen",
+     "ip": "203.0.113.100",
+     "host": "api-gateway",
+     "msg": "Accepted password for bob.chen from 203.0.113.100"
+    },
+    {
+     "t": "2026-01-15T20:05:00.000Z",
+     "type": "authentication_success",
+     "user": "service_account",
+     "ip": "198.51.100.200",
+     "host": "dev-01",
+     "msg": "Accepted password for service_account from 198.51.100.200"
+    },
+    {
+     "t": "2026-01-15T20:09:00.000Z",
+     "type": "authentication_success",
+     "user": "alice.wong",
+     "ip": "203.0.113.200",
+     "host": "jenkins-01",
+     "msg": "Accepted password for alice.wong from 203.0.113.200"
+    }
+   ],
+   "description": "Flags authentication activity outside normal business hours (08:00-18:00 UTC)"
+  },
+  {
+   "id": "6b113d8e2dc9fc8ba7527ef1",
+   "title": "Successful Login After Repeated Failures",
+   "severity": "high",
+   "status": "new",
+   "rule": "Successful Login After Repeated Failures",
+   "firstSeen": "2026-01-15T20:00:06.000Z",
+   "lastSeen": "2026-01-15T20:09:00.000Z",
+   "eventCount": 36,
+   "evidence": [
+    {
+     "t": "2026-01-15T20:03:00.000Z",
+     "type": "authentication_success",
+     "user": "bob.chen",
+     "ip": "203.0.113.100",
+     "host": "api-gateway",
+     "msg": "Accepted password for bob.chen from 203.0.113.100"
+    },
+    {
+     "t": "2026-01-15T20:02:05.000Z",
+     "type": "authentication_failure",
+     "user": "bob.chen",
+     "ip": "203.0.113.100",
+     "host": "backup-01",
+     "msg": "Failed password for bob.chen from 203.0.113.100"
+    },
+    {
+     "t": "2026-01-15T20:02:02.000Z",
+     "type": "authentication_failure",
+     "user": "bob.chen",
+     "ip": "203.0.113.100",
+     "host": "workstation-01",
+     "msg": "Failed password for bob.chen from 203.0.113.100"
+    },
+    {
+     "t": "2026-01-15T20:02:07.000Z",
+     "type": "authentication_failure",
+     "user": "bob.chen",
+     "ip": "203.0.113.100",
+     "host": "laptop-05",
+     "msg": "Failed password for bob.chen from 203.0.113.100"
+    },
+    {
+     "t": "2026-01-15T20:02:07.000Z",
+     "type": "authentication_failure",
+     "user": "bob.chen",
+     "ip": "203.0.113.100",
+     "host": "backup-01",
+     "msg": "Failed password for bob.chen from 203.0.113.100"
+    },
+    {
+     "t": "2026-01-15T20:02:27.000Z",
+     "type": "authentication_failure",
+     "user": "bob.chen",
+     "ip": "203.0.113.100",
+     "host": "workstation-01",
+     "msg": "Failed password for bob.chen from 203.0.113.100"
+    },
+    {
+     "t": "2026-01-15T20:02:22.000Z",
+     "type": "authentication_failure",
+     "user": "bob.chen",
+     "ip": "203.0.113.100",
+     "host": "dc-01",
+     "msg": "Failed password for bob.chen from 203.0.113.100"
+    },
+    {
+     "t": "2026-01-15T20:05:00.000Z",
+     "type": "authentication_success",
+     "user": "service_account",
+     "ip": "198.51.100.200",
+     "host": "dev-01",
+     "msg": "Accepted password for service_account from 198.51.100.200"
+    },
+    {
+     "t": "2026-01-15T20:04:09.000Z",
+     "type": "authentication_failure",
+     "user": "service_account",
+     "ip": "198.51.100.200",
+     "host": "gitlab-01",
+     "msg": "Failed password for service_account from 198.51.100.200"
+    },
+    {
+     "t": "2026-01-15T20:04:08.000Z",
+     "type": "authentication_failure",
+     "user": "service_account",
+     "ip": "198.51.100.200",
+     "host": "dc-01",
+     "msg": "Failed password for service_account from 198.51.100.200"
+    },
+    {
+     "t": "2026-01-15T20:04:25.000Z",
+     "type": "authentication_failure",
+     "user": "service_account",
+     "ip": "198.51.100.200",
+     "host": "dev-01",
+     "msg": "Failed password for service_account from 198.51.100.200"
+    },
+    {
+     "t": "2026-01-15T20:04:19.000Z",
+     "type": "authentication_failure",
+     "user": "service_account",
+     "ip": "198.51.100.200",
+     "host": "db-replica",
+     "msg": "Failed password for service_account from 198.51.100.200"
+    },
+    {
+     "t": "2026-01-15T20:04:08.000Z",
+     "type": "authentication_failure",
+     "user": "service_account",
+     "ip": "198.51.100.200",
+     "host": "db-replica",
+     "msg": "Failed password for service_account from 198.51.100.200"
+    },
+    {
+     "t": "2026-01-15T20:04:26.000Z",
+     "type": "authentication_failure",
+     "user": "service_account",
+     "ip": "198.51.100.200",
+     "host": "laptop-05",
+     "msg": "Failed password for service_account from 198.51.100.200"
+    },
+    {
+     "t": "2026-01-15T20:04:06.000Z",
+     "type": "authentication_failure",
+     "user": "service_account",
+     "ip": "198.51.100.200",
+     "host": "dc-01",
+     "msg": "Failed password for service_account from 198.51.100.200"
+    },
+    {
+     "t": "2026-01-15T20:04:28.000Z",
+     "type": "authentication_failure",
+     "user": "service_account",
+     "ip": "198.51.100.200",
+     "host": "monitoring-01",
+     "msg": "Failed password for service_account from 198.51.100.200"
+    },
+    {
+     "t": "2026-01-15T20:09:00.000Z",
+     "type": "authentication_success",
+     "user": "alice.wong",
+     "ip": "203.0.113.200",
+     "host": "jenkins-01",
+     "msg": "Accepted password for alice.wong from 203.0.113.200"
+    },
+    {
+     "t": "2026-01-15T20:00:09.000Z",
+     "type": "authentication_failure",
+     "user": "alice.wong",
+     "ip": "203.0.113.45",
+     "host": "server-01",
+     "msg": "Failed password for alice.wong from 203.0.113.45"
+    },
+    {
+     "t": "2026-01-15T20:00:20.000Z",
+     "type": "authentication_failure",
+     "user": "alice.wong",
+     "ip": "203.0.113.45",
+     "host": "db-primary",
+     "msg": "Failed password for alice.wong from 203.0.113.45"
+    },
+    {
+     "t": "2026-01-15T20:00:20.000Z",
+     "type": "authentication_failure",
+     "user": "alice.wong",
+     "ip": "203.0.113.45",
+     "host": "db-primary",
+     "msg": "Failed password for alice.wong from 203.0.113.45"
+    },
+    {
+     "t": "2026-01-15T20:00:23.000Z",
+     "type": "authentication_failure",
+     "user": "alice.wong",
+     "ip": "203.0.113.45",
+     "host": "db-primary",
+     "msg": "Failed password for alice.wong from 203.0.113.45"
+    },
+    {
+     "t": "2026-01-15T20:00:26.000Z",
+     "type": "authentication_failure",
+     "user": "alice.wong",
+     "ip": "203.0.113.45",
+     "host": "backup-01",
+     "msg": "Failed password for alice.wong from 203.0.113.45"
+    },
+    {
+     "t": "2026-01-15T20:00:27.000Z",
+     "type": "authentication_failure",
+     "user": "alice.wong",
+     "ip": "203.0.113.45",
+     "host": "laptop-05",
+     "msg": "Failed password for alice.wong from 203.0.113.45"
+    },
+    {
+     "t": "2026-01-15T20:00:26.000Z",
+     "type": "authentication_failure",
+     "user": "alice.wong",
+     "ip": "203.0.113.45",
+     "host": "workstation-01",
+     "msg": "Failed password for alice.wong from 203.0.113.45"
+    },
+    {
+     "t": "2026-01-15T20:00:26.000Z",
+     "type": "authentication_failure",
+     "user": "alice.wong",
+     "ip": "203.0.113.45",
+     "host": "server-01",
+     "msg": "Failed password for alice.wong from 203.0.113.45"
+    },
+    {
+     "t": "2026-01-15T20:00:06.000Z",
+     "type": "authentication_failure",
+     "user": "alice.wong",
+     "ip": "203.0.113.45",
+     "host": "dc-01",
+     "msg": "Failed password for alice.wong from 203.0.113.45"
+    },
+    {
+     "t": "2026-01-15T20:08:20.000Z",
+     "type": "authentication_failure",
+     "user": "alice.wong",
+     "ip": "203.0.113.200",
+     "host": "db-replica",
+     "msg": "Failed password for alice.wong from 203.0.113.200"
+    },
+    {
+     "t": "2026-01-15T20:08:00.000Z",
+     "type": "authentication_failure",
+     "user": "alice.wong",
+     "ip": "203.0.113.200",
+     "host": "api-gateway",
+     "msg": "Failed password for alice.wong from 203.0.113.200"
+    },
+    {
+     "t": "2026-01-15T20:08:25.000Z",
+     "type": "authentication_failure",
+     "user": "alice.wong",
+     "ip": "203.0.113.200",
+     "host": "laptop-05",
+     "msg": "Failed password for alice.wong from 203.0.113.200"
+    },
+    {
+     "t": "2026-01-15T20:08:25.000Z",
+     "type": "authentication_failure",
+     "user": "alice.wong",
+     "ip": "203.0.113.200",
+     "host": "dc-01",
+     "msg": "Failed password for alice.wong from 203.0.113.200"
+    },
+    {
+     "t": "2026-01-15T20:08:24.000Z",
+     "type": "authentication_failure",
+     "user": "alice.wong",
+     "ip": "203.0.113.200",
+     "host": "cache-01",
+     "msg": "Failed password for alice.wong from 203.0.113.200"
+    },
+    {
+     "t": "2026-01-15T20:08:05.000Z",
+     "type": "authentication_failure",
+     "user": "alice.wong",
+     "ip": "203.0.113.200",
+     "host": "web-01",
+     "msg": "Failed password for alice.wong from 203.0.113.200"
+    },
+    {
+     "t": "2026-01-15T20:08:07.000Z",
+     "type": "authentication_failure",
+     "user": "alice.wong",
+     "ip": "203.0.113.200",
+     "host": "api-gateway",
+     "msg": "Failed password for alice.wong from 203.0.113.200"
+    },
+    {
+     "t": "2026-01-15T20:08:04.000Z",
+     "type": "authentication_failure",
+     "user": "alice.wong",
+     "ip": "203.0.113.200",
+     "host": "web-01",
+     "msg": "Failed password for alice.wong from 203.0.113.200"
+    },
+    {
+     "t": "2026-01-15T20:08:05.000Z",
+     "type": "authentication_failure",
+     "user": "alice.wong",
+     "ip": "203.0.113.200",
+     "host": "api-gateway",
+     "msg": "Failed password for alice.wong from 203.0.113.200"
+    },
+    {
+     "t": "2026-01-15T20:08:28.000Z",
+     "type": "authentication_failure",
+     "user": "alice.wong",
+     "ip": "203.0.113.200",
+     "host": "workstation-01",
+     "msg": "Failed password for alice.wong from 203.0.113.200"
+    }
+   ],
+   "description": "Detects a successful login following 3 or more failed attempts for the same account or source IP within 15 minutes"
+  },
+  {
+   "id": "6b113d8e2dc9fc8ba7527eed",
+   "title": "Repeated Authentication Failures",
+   "severity": "high",
+   "status": "new",
+   "rule": "Repeated Authentication Failures",
+   "firstSeen": "2026-01-15T20:00:06.000Z",
+   "lastSeen": "2026-01-15T20:14:20.000Z",
+   "eventCount": 77,
+   "evidence": [
+    {
+     "t": "2026-01-15T20:00:06.000Z",
+     "type": "authentication_failure",
+     "user": "alice.wong",
+     "ip": "203.0.113.45",
+     "host": "dc-01",
+     "msg": "Failed password for alice.wong from 203.0.113.45"
+    },
+    {
+     "t": "2026-01-15T20:00:09.000Z",
+     "type": "authentication_failure",
+     "user": "alice.wong",
+     "ip": "203.0.113.45",
+     "host": "server-01",
+     "msg": "Failed password for alice.wong from 203.0.113.45"
+    },
+    {
+     "t": "2026-01-15T20:00:20.000Z",
+     "type": "authentication_failure",
+     "user": "alice.wong",
+     "ip": "203.0.113.45",
+     "host": "db-primary",
+     "msg": "Failed password for alice.wong from 203.0.113.45"
+    },
+    {
+     "t": "2026-01-15T20:00:20.000Z",
+     "type": "authentication_failure",
+     "user": "alice.wong",
+     "ip": "203.0.113.45",
+     "host": "db-primary",
+     "msg": "Failed password for alice.wong from 203.0.113.45"
+    },
+    {
+     "t": "2026-01-15T20:00:23.000Z",
+     "type": "authentication_failure",
+     "user": "alice.wong",
+     "ip": "203.0.113.45",
+     "host": "db-primary",
+     "msg": "Failed password for alice.wong from 203.0.113.45"
+    },
+    {
+     "t": "2026-01-15T20:00:26.000Z",
+     "type": "authentication_failure",
+     "user": "alice.wong",
+     "ip": "203.0.113.45",
+     "host": "backup-01",
+     "msg": "Failed password for alice.wong from 203.0.113.45"
+    },
+    {
+     "t": "2026-01-15T20:00:26.000Z",
+     "type": "authentication_failure",
+     "user": "alice.wong",
+     "ip": "203.0.113.45",
+     "host": "workstation-01",
+     "msg": "Failed password for alice.wong from 203.0.113.45"
+    },
+    {
+     "t": "2026-01-15T20:00:26.000Z",
+     "type": "authentication_failure",
+     "user": "alice.wong",
+     "ip": "203.0.113.45",
+     "host": "server-01",
+     "msg": "Failed password for alice.wong from 203.0.113.45"
+    },
+    {
+     "t": "2026-01-15T20:00:27.000Z",
+     "type": "authentication_failure",
+     "user": "alice.wong",
+     "ip": "203.0.113.45",
+     "host": "laptop-05",
+     "msg": "Failed password for alice.wong from 203.0.113.45"
+    },
+    {
+     "t": "2026-01-15T20:08:00.000Z",
+     "type": "authentication_failure",
+     "user": "alice.wong",
+     "ip": "203.0.113.200",
+     "host": "api-gateway",
+     "msg": "Failed password for alice.wong from 203.0.113.200"
+    },
+    {
+     "t": "2026-01-15T20:08:04.000Z",
+     "type": "authentication_failure",
+     "user": "alice.wong",
+     "ip": "203.0.113.200",
+     "host": "web-01",
+     "msg": "Failed password for alice.wong from 203.0.113.200"
+    },
+    {
+     "t": "2026-01-15T20:08:05.000Z",
+     "type": "authentication_failure",
+     "user": "alice.wong",
+     "ip": "203.0.113.200",
+     "host": "web-01",
+     "msg": "Failed password for alice.wong from 203.0.113.200"
+    },
+    {
+     "t": "2026-01-15T20:08:05.000Z",
+     "type": "authentication_failure",
+     "user": "alice.wong",
+     "ip": "203.0.113.200",
+     "host": "api-gateway",
+     "msg": "Failed password for alice.wong from 203.0.113.200"
+    },
+    {
+     "t": "2026-01-15T20:08:07.000Z",
+     "type": "authentication_failure",
+     "user": "alice.wong",
+     "ip": "203.0.113.200",
+     "host": "api-gateway",
+     "msg": "Failed password for alice.wong from 203.0.113.200"
+    },
+    {
+     "t": "2026-01-15T20:08:20.000Z",
+     "type": "authentication_failure",
+     "user": "alice.wong",
+     "ip": "203.0.113.200",
+     "host": "db-replica",
+     "msg": "Failed password for alice.wong from 203.0.113.200"
+    },
+    {
+     "t": "2026-01-15T20:08:24.000Z",
+     "type": "authentication_failure",
+     "user": "alice.wong",
+     "ip": "203.0.113.200",
+     "host": "cache-01",
+     "msg": "Failed password for alice.wong from 203.0.113.200"
+    },
+    {
+     "t": "2026-01-15T20:08:25.000Z",
+     "type": "authentication_failure",
+     "user": "alice.wong",
+     "ip": "203.0.113.200",
+     "host": "laptop-05",
+     "msg": "Failed password for alice.wong from 203.0.113.200"
+    },
+    {
+     "t": "2026-01-15T20:08:25.000Z",
+     "type": "authentication_failure",
+     "user": "alice.wong",
+     "ip": "203.0.113.200",
+     "host": "dc-01",
+     "msg": "Failed password for alice.wong from 203.0.113.200"
+    },
+    {
+     "t": "2026-01-15T20:08:28.000Z",
+     "type": "authentication_failure",
+     "user": "alice.wong",
+     "ip": "203.0.113.200",
+     "host": "workstation-01",
+     "msg": "Failed password for alice.wong from 203.0.113.200"
+    },
+    {
+     "t": "2026-01-15T20:02:02.000Z",
+     "type": "authentication_failure",
+     "user": "bob.chen",
+     "ip": "203.0.113.100",
+     "host": "workstation-01",
+     "msg": "Failed password for bob.chen from 203.0.113.100"
+    },
+    {
+     "t": "2026-01-15T20:02:05.000Z",
+     "type": "authentication_failure",
+     "user": "bob.chen",
+     "ip": "203.0.113.100",
+     "host": "backup-01",
+     "msg": "Failed password for bob.chen from 203.0.113.100"
+    },
+    {
+     "t": "2026-01-15T20:02:07.000Z",
+     "type": "authentication_failure",
+     "user": "bob.chen",
+     "ip": "203.0.113.100",
+     "host": "laptop-05",
+     "msg": "Failed password for bob.chen from 203.0.113.100"
+    },
+    {
+     "t": "2026-01-15T20:02:07.000Z",
+     "type": "authentication_failure",
+     "user": "bob.chen",
+     "ip": "203.0.113.100",
+     "host": "backup-01",
+     "msg": "Failed password for bob.chen from 203.0.113.100"
+    },
+    {
+     "t": "2026-01-15T20:02:22.000Z",
+     "type": "authentication_failure",
+     "user": "bob.chen",
+     "ip": "203.0.113.100",
+     "host": "dc-01",
+     "msg": "Failed password for bob.chen from 203.0.113.100"
+    },
+    {
+     "t": "2026-01-15T20:02:27.000Z",
+     "type": "authentication_failure",
+     "user": "bob.chen",
+     "ip": "203.0.113.100",
+     "host": "workstation-01",
+     "msg": "Failed password for bob.chen from 203.0.113.100"
+    },
+    {
+     "t": "2026-01-15T20:04:06.000Z",
+     "type": "authentication_failure",
+     "user": "service_account",
+     "ip": "198.51.100.200",
+     "host": "dc-01",
+     "msg": "Failed password for service_account from 198.51.100.200"
+    },
+    {
+     "t": "2026-01-15T20:04:08.000Z",
+     "type": "authentication_failure",
+     "user": "service_account",
+     "ip": "198.51.100.200",
+     "host": "dc-01",
+     "msg": "Failed password for service_account from 198.51.100.200"
+    },
+    {
+     "t": "2026-01-15T20:04:08.000Z",
+     "type": "authentication_failure",
+     "user": "service_account",
+     "ip": "198.51.100.200",
+     "host": "db-replica",
+     "msg": "Failed password for service_account from 198.51.100.200"
+    },
+    {
+     "t": "2026-01-15T20:04:09.000Z",
+     "type": "authentication_failure",
+     "user": "service_account",
+     "ip": "198.51.100.200",
+     "host": "gitlab-01",
+     "msg": "Failed password for service_account from 198.51.100.200"
+    },
+    {
+     "t": "2026-01-15T20:04:19.000Z",
+     "type": "authentication_failure",
+     "user": "service_account",
+     "ip": "198.51.100.200",
+     "host": "db-replica",
+     "msg": "Failed password for service_account from 198.51.100.200"
+    },
+    {
+     "t": "2026-01-15T20:04:25.000Z",
+     "type": "authentication_failure",
+     "user": "service_account",
+     "ip": "198.51.100.200",
+     "host": "dev-01",
+     "msg": "Failed password for service_account from 198.51.100.200"
+    },
+    {
+     "t": "2026-01-15T20:04:26.000Z",
+     "type": "authentication_failure",
+     "user": "service_account",
+     "ip": "198.51.100.200",
+     "host": "laptop-05",
+     "msg": "Failed password for service_account from 198.51.100.200"
+    },
+    {
+     "t": "2026-01-15T20:04:28.000Z",
+     "type": "authentication_failure",
+     "user": "service_account",
+     "ip": "198.51.100.200",
+     "host": "monitoring-01",
+     "msg": "Failed password for service_account from 198.51.100.200"
+    },
+    {
+     "t": "2026-01-15T20:06:01.000Z",
+     "type": "authentication_failure",
+     "user": "carol.martinez",
+     "ip": "192.0.2.30",
+     "host": "api-gateway",
+     "msg": "Failed password for carol.martinez from 192.0.2.30"
+    },
+    {
+     "t": "2026-01-15T20:06:05.000Z",
+     "type": "authentication_failure",
+     "user": "carol.martinez",
+     "ip": "192.0.2.30",
+     "host": "api-gateway",
+     "msg": "Failed password for carol.martinez from 192.0.2.30"
+    },
+    {
+     "t": "2026-01-15T20:06:05.000Z",
+     "type": "authentication_failure",
+     "user": "carol.martinez",
+     "ip": "192.0.2.30",
+     "host": "db-replica",
+     "msg": "Failed password for carol.martinez from 192.0.2.30"
+    },
+    {
+     "t": "2026-01-15T20:06:11.000Z",
+     "type": "authentication_failure",
+     "user": "carol.martinez",
+     "ip": "192.0.2.30",
+     "host": "dc-01",
+     "msg": "Failed password for carol.martinez from 192.0.2.30"
+    },
+    {
+     "t": "2026-01-15T20:06:11.000Z",
+     "type": "authentication_failure",
+     "user": "carol.martinez",
+     "ip": "192.0.2.30",
+     "host": "gitlab-01",
+     "msg": "Failed password for carol.martinez from 192.0.2.30"
+    },
+    {
+     "t": "2026-01-15T20:06:14.000Z",
+     "type": "authentication_failure",
+     "user": "carol.martinez",
+     "ip": "192.0.2.30",
+     "host": "laptop-05",
+     "msg": "Failed password for carol.martinez from 192.0.2.30"
+    },
+    {
+     "t": "2026-01-15T20:06:14.000Z",
+     "type": "authentication_failure",
+     "user": "carol.martinez",
+     "ip": "192.0.2.30",
+     "host": "dev-01",
+     "msg": "Failed password for carol.martinez from 192.0.2.30"
+    },
+    {
+     "t": "2026-01-15T20:06:30.000Z",
+     "type": "authentication_failure",
+     "user": "carol.martinez",
+     "ip": "192.0.2.30",
+     "host": "api-gateway",
+     "msg": "Failed password for carol.martinez from 192.0.2.30"
+    },
+    {
+     "t": "2026-01-15T20:10:01.000Z",
+     "type": "authentication_failure",
+     "user": "ci-runner",
+     "ip": "198.51.100.150",
+     "host": "api-gateway",
+     "msg": "Failed password for ci-runner from 198.51.100.150"
+    },
+    {
+     "t": "2026-01-15T20:10:01.000Z",
+     "type": "authentication_failure",
+     "user": "ci-runner",
+     "ip": "198.51.100.150",
+     "host": "db-primary",
+     "msg": "Failed password for ci-runner from 198.51.100.150"
+    },
+    {
+     "t": "2026-01-15T20:10:05.000Z",
+     "type": "authentication_failure",
+     "user": "ci-runner",
+     "ip": "198.51.100.150",
+     "host": "dc-01",
+     "msg": "Failed password for ci-runner from 198.51.100.150"
+    },
+    {
+     "t": "2026-01-15T20:10:10.000Z",
+     "type": "authentication_failure",
+     "user": "ci-runner",
+     "ip": "198.51.100.150",
+     "host": "db-replica",
+     "msg": "Failed password for ci-runner from 198.51.100.150"
+    },
+    {
+     "t": "2026-01-15T20:10:12.000Z",
+     "type": "authentication_failure",
+     "user": "ci-runner",
+     "ip": "198.51.100.150",
+     "host": "cache-01",
+     "msg": "Failed password for ci-runner from 198.51.100.150"
+    },
+    {
+     "t": "2026-01-15T20:10:13.000Z",
+     "type": "authentication_failure",
+     "user": "ci-runner",
+     "ip": "198.51.100.150",
+     "host": "cache-01",
+     "msg": "Failed password for ci-runner from 198.51.100.150"
+    },
+    {
+     "t": "2026-01-15T20:10:14.000Z",
+     "type": "authentication_failure",
+     "user": "ci-runner",
+     "ip": "198.51.100.150",
+     "host": "dc-01",
+     "msg": "Failed password for ci-runner from 198.51.100.150"
+    },
+    {
+     "t": "2026-01-15T20:10:17.000Z",
+     "type": "authentication_failure",
+     "user": "ci-runner",
+     "ip": "198.51.100.150",
+     "host": "monitoring-01",
+     "msg": "Failed password for ci-runner from 198.51.100.150"
+    },
+    {
+     "t": "2026-01-15T20:10:25.000Z",
+     "type": "authentication_failure",
+     "user": "ci-runner",
+     "ip": "198.51.100.150",
+     "host": "gitlab-01",
+     "msg": "Failed password for ci-runner from 198.51.100.150"
+    },
+    {
+     "t": "2026-01-15T20:10:26.000Z",
+     "type": "authentication_failure",
+     "user": "ci-runner",
+     "ip": "198.51.100.150",
+     "host": "load-balancer",
+     "msg": "Failed password for ci-runner from 198.51.100.150"
+    },
+    {
+     "t": "2026-01-15T20:10:29.000Z",
+     "type": "authentication_failure",
+     "user": "ci-runner",
+     "ip": "198.51.100.150",
+     "host": "laptop-05",
+     "msg": "Failed password for ci-runner from 198.51.100.150"
+    },
+    {
+     "t": "2026-01-15T20:12:01.000Z",
+     "type": "authentication_failure",
+     "user": "david.kim",
+     "ip": "203.0.113.150",
+     "host": "backup-01",
+     "msg": "Failed password for david.kim from 203.0.113.150"
+    },
+    {
+     "t": "2026-01-15T20:12:02.000Z",
+     "type": "authentication_failure",
+     "user": "david.kim",
+     "ip": "203.0.113.150",
+     "host": "load-balancer",
+     "msg": "Failed password for david.kim from 203.0.113.150"
+    },
+    {
+     "t": "2026-01-15T20:12:02.000Z",
+     "type": "authentication_failure",
+     "user": "david.kim",
+     "ip": "203.0.113.150",
+     "host": "dc-01",
+     "msg": "Failed password for david.kim from 203.0.113.150"
+    },
+    {
+     "t": "2026-01-15T20:12:02.000Z",
+     "type": "authentication_failure",
+     "user": "david.kim",
+     "ip": "203.0.113.150",
+     "host": "db-replica",
+     "msg": "Failed password for david.kim from 203.0.113.150"
+    },
+    {
+     "t": "2026-01-15T20:12:03.000Z",
+     "type": "authentication_failure",
+     "user": "david.kim",
+     "ip": "203.0.113.150",
+     "host": "db-replica",
+     "msg": "Failed password for david.kim from 203.0.113.150"
+    },
+    {
+     "t": "2026-01-15T20:12:06.000Z",
+     "type": "authentication_failure",
+     "user": "david.kim",
+     "ip": "203.0.113.150",
+     "host": "gitlab-01",
+     "msg": "Failed password for david.kim from 203.0.113.150"
+    },
+    {
+     "t": "2026-01-15T20:12:08.000Z",
+     "type": "authentication_failure",
+     "user": "david.kim",
+     "ip": "203.0.113.150",
+     "host": "dev-01",
+     "msg": "Failed password for david.kim from 203.0.113.150"
+    },
+    {
+     "t": "2026-01-15T20:12:14.000Z",
+     "type": "authentication_failure",
+     "user": "david.kim",
+     "ip": "203.0.113.150",
+     "host": "db-primary",
+     "msg": "Failed password for david.kim from 203.0.113.150"
+    }
+   ],
+   "description": "Detects 5 or more failed authentication attempts for the same account or source IP within 10 minutes"
+  },
+  {
+   "id": "6b113d8f2dc9fc8ba75285a8",
+   "title": "New Source for Account",
+   "severity": "medium",
+   "status": "new",
+   "rule": "New Source for Account",
+   "firstSeen": "2026-01-15T06:33:48.000Z",
+   "lastSeen": "2026-01-21T23:07:48.000Z",
+   "eventCount": 7,
+   "evidence": [
+    {
+     "t": "2026-01-17T20:37:18.000Z",
+     "type": "authentication_success",
+     "user": "henry.wilson",
+     "ip": "192.0.2.50",
+     "host": "jenkins-01",
+     "msg": "Accepted password for henry.wilson from 203.0.113.45"
+    },
+    {
+     "t": "2026-01-21T12:19:14.000Z",
+     "type": "authentication_success",
+     "user": "henry.wilson",
+     "ip": "192.0.2.50",
+     "host": "api-gateway",
+     "msg": "Authentication Success for henry.wilson"
+    },
+    {
+     "t": "2026-01-20T22:24:17.000Z",
+     "type": "authentication_success",
+     "user": "henry.wilson",
+     "ip": "192.0.2.50",
+     "host": "workstation-01",
+     "msg": "Accepted password for henry.wilson from 192.0.2.100"
+    },
+    {
+     "t": "2026-01-19T13:21:18.000Z",
+     "type": "authentication_success",
+     "user": "backup_user",
+     "ip": "192.0.2.200",
+     "host": "api-gateway",
+     "msg": "Authentication Success for backup_user"
+    },
+    {
+     "t": "2026-01-21T23:07:48.000Z",
+     "type": "authentication_success",
+     "user": "backup_user",
+     "ip": "192.0.2.200",
+     "host": "gitlab-01",
+     "msg": "Accepted password for backup_user from 192.0.2.50"
+    },
+    {
+     "t": "2026-01-15T15:54:09.000Z",
+     "type": "authentication_success",
+     "user": "henry.wilson",
+     "ip": "192.0.2.50",
+     "host": "db-primary",
+     "msg": "Authentication Success for henry.wilson"
+    },
+    {
+     "t": "2026-01-15T06:33:48.000Z",
+     "type": "authentication_success",
+     "user": "henry.wilson",
+     "ip": "192.0.2.50",
+     "host": "backup-01",
+     "msg": "Accepted password for henry.wilson from 203.0.113.100"
+    }
+   ],
+   "description": "Detects accounts authenticating from previously unseen source IPs or hostnames"
+  },
+  {
+   "id": "6b113d8f2dc9fc8ba75285a3",
+   "title": "Unusual Login Time",
+   "severity": "medium",
+   "status": "new",
+   "rule": "Unusual Login Time",
+   "firstSeen": "2026-01-15T00:03:17.000Z",
+   "lastSeen": "2026-01-21T23:59:44.000Z",
+   "eventCount": 271,
+   "evidence": [
+    {
+     "t": "2026-01-19T04:32:24.000Z",
+     "type": "authentication_success",
+     "user": "bob.chen",
+     "ip": "203.0.113.100",
+     "host": "db-primary",
+     "msg": "Accepted password for bob.chen from 203.0.113.100"
+    },
+    {
+     "t": "2026-01-19T05:33:00.000Z",
+     "type": "authentication_success",
+     "user": "iris.taylor",
+     "ip": "203.0.113.100",
+     "host": "server-01",
+     "msg": "Accepted password for iris.taylor from 192.0.2.10"
+    },
+    {
+     "t": "2026-01-16T00:46:41.000Z",
+     "type": "authentication_success",
+     "user": "grace.lee",
+     "ip": "192.0.2.100",
+     "host": "dc-01",
+     "msg": "Accepted password for grace.lee from 198.51.100.50"
+    },
+    {
+     "t": "2026-01-15T21:36:45.000Z",
+     "type": "authentication_success",
+     "user": "john.doe",
+     "ip": "192.0.2.10",
+     "host": "jenkins-01",
+     "msg": "Accepted password for john.doe from 192.0.2.10"
+    },
+    {
+     "t": "2026-01-18T05:00:47.000Z",
+     "type": "authentication_success",
+     "user": "john.doe",
+     "ip": "203.0.113.45",
+     "host": "api-gateway",
+     "msg": "Accepted password for john.doe from 192.0.2.50"
+    },
+    {
+     "t": "2026-01-16T01:49:45.000Z",
+     "type": "authentication_success",
+     "user": "deploy-bot",
+     "ip": "198.51.100.10",
+     "host": "server-01",
+     "msg": "Accepted password for deploy-bot from 192.0.2.50"
+    },
+    {
+     "t": "2026-01-21T06:39:06.000Z",
+     "type": "authentication_success",
+     "user": "david.kim",
+     "ip": "198.51.100.50",
+     "host": "gitlab-01",
+     "msg": "Accepted password for david.kim from 192.0.2.10"
+    },
+    {
+     "t": "2026-01-21T22:56:53.000Z",
+     "type": "authentication_success",
+     "user": "henry.wilson",
+     "ip": "203.0.113.100",
+     "host": "dev-01",
+     "msg": "Accepted password for henry.wilson from 192.0.2.25"
+    },
+    {
+     "t": "2026-01-18T07:59:47.000Z",
+     "type": "authentication_success",
+     "user": "david.kim",
+     "ip": "192.0.2.10",
+     "host": "dev-01",
+     "msg": "Accepted password for david.kim from 192.0.2.50"
+    },
+    {
+     "t": "2026-01-17T20:37:18.000Z",
+     "type": "authentication_success",
+     "user": "henry.wilson",
+     "ip": "192.0.2.50",
+     "host": "jenkins-01",
+     "msg": "Accepted password for henry.wilson from 203.0.113.45"
+    },
+    {
+     "t": "2026-01-16T00:54:25.000Z",
+     "type": "authentication_success",
+     "user": "jack.anderson",
+     "ip": "198.51.100.25",
+     "host": "db-primary",
+     "msg": "Accepted password for jack.anderson from 192.0.2.25"
+    },
+    {
+     "t": "2026-01-16T03:45:37.000Z",
+     "type": "authentication_success",
+     "user": "monitoring",
+     "ip": "192.0.2.50",
+     "host": "server-01",
+     "msg": "Accepted password for monitoring from 192.0.2.25"
+    },
+    {
+     "t": "2026-01-16T00:09:13.000Z",
+     "type": "authentication_success",
+     "user": "john.doe",
+     "ip": "192.0.2.200",
+     "host": "backup-01",
+     "msg": "Accepted password for john.doe from 198.51.100.25"
+    },
+    {
+     "t": "2026-01-15T23:16:01.000Z",
+     "type": "authentication_success",
+     "user": "frank.miller",
+     "ip": "192.0.2.200",
+     "host": "dev-01",
+     "msg": "Accepted password for frank.miller from 192.0.2.10"
+    },
+    {
+     "t": "2026-01-19T23:56:18.000Z",
+     "type": "authentication_success",
+     "user": "admin",
+     "ip": "192.0.2.25",
+     "host": "monitoring-01",
+     "msg": "Accepted password for admin from 198.51.100.10"
+    },
+    {
+     "t": "2026-01-17T01:42:29.000Z",
+     "type": "authentication_success",
+     "user": "bob.chen",
+     "ip": "192.0.2.50",
+     "host": "workstation-01",
+     "msg": "Accepted password for bob.chen from 192.0.2.10"
+    },
+    {
+     "t": "2026-01-19T19:33:56.000Z",
+     "type": "authentication_success",
+     "user": "deploy-bot",
+     "ip": "192.0.2.10",
+     "host": "backup-01",
+     "msg": "Accepted password for deploy-bot from 192.0.2.100"
+    },
+    {
+     "t": "2026-01-15T01:53:36.000Z",
+     "type": "authentication_success",
+     "user": "db-admin",
+     "ip": "192.0.2.25",
+     "host": "dev-01",
+     "msg": "Accepted password for db-admin from 203.0.113.100"
+    },
+    {
+     "t": "2026-01-21T23:53:15.000Z",
+     "type": "authentication_success",
+     "user": "deploy-bot",
+     "ip": "192.0.2.100",
+     "host": "web-01",
+     "msg": "Accepted password for deploy-bot from 192.0.2.100"
+    },
+    {
+     "t": "2026-01-19T00:16:42.000Z",
+     "type": "authentication_success",
+     "user": "alice.wong",
+     "ip": "203.0.113.45",
+     "host": "web-01",
+     "msg": "Accepted password for alice.wong from 192.0.2.25"
+    },
+    {
+     "t": "2026-01-17T20:42:23.000Z",
+     "type": "authentication_success",
+     "user": "service_account",
+     "ip": "192.0.2.10",
+     "host": "db-primary",
+     "msg": "Accepted password for service_account from 192.0.2.100"
+    },
+    {
+     "t": "2026-01-15T02:39:29.000Z",
+     "type": "authentication_success",
+     "user": "db-admin",
+     "ip": "203.0.113.45",
+     "host": "laptop-05",
+     "msg": "Accepted password for db-admin from 192.0.2.25"
+    },
+    {
+     "t": "2026-01-17T18:00:09.000Z",
+     "type": "authentication_success",
+     "user": "service_account",
+     "ip": "203.0.113.45",
+     "host": "load-balancer",
+     "msg": "Accepted password for service_account from 198.51.100.50"
+    },
+    {
+     "t": "2026-01-19T05:38:29.000Z",
+     "type": "authentication_success",
+     "user": "jack.anderson",
+     "ip": "203.0.113.45",
+     "host": "db-replica",
+     "msg": "Accepted password for jack.anderson from 192.0.2.25"
+    },
+    {
+     "t": "2026-01-17T18:32:37.000Z",
+     "type": "authentication_success",
+     "user": "devops",
+     "ip": "198.51.100.25",
+     "host": "workstation-01",
+     "msg": "Accepted password for devops from 198.51.100.50"
+    },
+    {
+     "t": "2026-01-20T07:11:01.000Z",
+     "type": "authentication_success",
+     "user": "grace.lee",
+     "ip": "192.0.2.10",
+     "host": "monitoring-01",
+     "msg": "Accepted password for grace.lee from 192.0.2.50"
+    },
+    {
+     "t": "2026-01-17T07:14:32.000Z",
+     "type": "authentication_success",
+     "user": "frank.miller",
+     "ip": "198.51.100.25",
+     "host": "db-primary",
+     "msg": "Accepted password for frank.miller from 198.51.100.50"
+    },
+    {
+     "t": "2026-01-19T00:26:41.000Z",
+     "type": "authentication_success",
+     "user": "alice.wong",
+     "ip": "192.0.2.10",
+     "host": "web-01",
+     "msg": "Accepted password for alice.wong from 198.51.100.10"
+    },
+    {
+     "t": "2026-01-16T05:50:32.000Z",
+     "type": "authentication_success",
+     "user": "grace.lee",
+     "ip": "198.51.100.10",
+     "host": "web-01",
+     "msg": "Accepted password for grace.lee from 192.0.2.50"
+    },
+    {
+     "t": "2026-01-17T06:35:55.000Z",
+     "type": "authentication_success",
+     "user": "admin",
+     "ip": "192.0.2.200",
+     "host": "workstation-01",
+     "msg": "Accepted password for admin from 198.51.100.50"
+    },
+    {
+     "t": "2026-01-17T06:02:54.000Z",
+     "type": "authentication_success",
+     "user": "grace.lee",
+     "ip": "192.0.2.25",
+     "host": "db-primary",
+     "msg": "Accepted password for grace.lee from 192.0.2.10"
+    },
+    {
+     "t": "2026-01-15T21:51:13.000Z",
+     "type": "authentication_success",
+     "user": "jane.smith",
+     "ip": "198.51.100.25",
+     "host": "jenkins-01",
+     "msg": "Accepted password for jane.smith from 192.0.2.200"
+    },
+    {
+     "t": "2026-01-18T00:06:47.000Z",
+     "type": "authentication_success",
+     "user": "deploy-bot",
+     "ip": "192.0.2.200",
+     "host": "cache-01",
+     "msg": "Accepted password for deploy-bot from 192.0.2.10"
+    },
+    {
+     "t": "2026-01-21T07:28:46.000Z",
+     "type": "authentication_success",
+     "user": "ci-runner",
+     "ip": "198.51.100.10",
+     "host": "backup-01",
+     "msg": "Accepted password for ci-runner from 198.51.100.25"
+    },
+    {
+     "t": "2026-01-15T20:57:39.000Z",
+     "type": "authentication_success",
+     "user": "david.kim",
+     "ip": "198.51.100.25",
+     "host": "web-01",
+     "msg": "Accepted password for david.kim from 198.51.100.10"
+    },
+    {
+     "t": "2026-01-18T21:42:48.000Z",
+     "type": "authentication_success",
+     "user": "backup_user",
+     "ip": "192.0.2.100",
+     "host": "monitoring-01",
+     "msg": "Accepted password for backup_user from 192.0.2.100"
+    },
+    {
+     "t": "2026-01-21T06:47:33.000Z",
+     "type": "authentication_success",
+     "user": "david.kim",
+     "ip": "192.0.2.200",
+     "host": "server-01",
+     "msg": "Accepted password for david.kim from 198.51.100.10"
+    },
+    {
+     "t": "2026-01-15T07:30:55.000Z",
+     "type": "authentication_success",
+     "user": "deploy-bot",
+     "ip": "203.0.113.100",
+     "host": "laptop-05",
+     "msg": "Accepted password for deploy-bot from 198.51.100.10"
+    },
+    {
+     "t": "2026-01-20T07:18:11.000Z",
+     "type": "authentication_success",
+     "user": "backup_user",
+     "ip": "192.0.2.25",
+     "host": "db-primary",
+     "msg": "Accepted password for backup_user from 192.0.2.100"
+    },
+    {
+     "t": "2026-01-18T07:58:35.000Z",
+     "type": "authentication_success",
+     "user": "grace.lee",
+     "ip": "203.0.113.45",
+     "host": "load-balancer",
+     "msg": "Accepted password for grace.lee from 192.0.2.100"
+    },
+    {
+     "t": "2026-01-17T06:08:21.000Z",
+     "type": "authentication_success",
+     "user": "henry.wilson",
+     "ip": "203.0.113.45",
+     "host": "api-gateway",
+     "msg": "Accepted password for henry.wilson from 203.0.113.100"
+    },
+    {
+     "t": "2026-01-21T21:29:04.000Z",
+     "type": "authentication_success",
+     "user": "db-admin",
+     "ip": "203.0.113.45",
+     "host": "db-replica",
+     "msg": "Accepted password for db-admin from 192.0.2.25"
+    },
+    {
+     "t": "2026-01-19T23:17:29.000Z",
+     "type": "authentication_success",
+     "user": "carol.martinez",
+     "ip": "198.51.100.50",
+     "host": "load-balancer",
+     "msg": "Accepted password for carol.martinez from 192.0.2.50"
+    },
+    {
+     "t": "2026-01-15T03:39:30.000Z",
+     "type": "authentication_success",
+     "user": "frank.miller",
+     "ip": "192.0.2.100",
+     "host": "load-balancer",
+     "msg": "Accepted password for frank.miller from 198.51.100.10"
+    },
+    {
+     "t": "2026-01-19T05:11:52.000Z",
+     "type": "authentication_success",
+     "user": "jack.anderson",
+     "ip": "198.51.100.10",
+     "host": "api-gateway",
+     "msg": "Accepted password for jack.anderson from 192.0.2.50"
+    },
+    {
+     "t": "2026-01-15T00:57:03.000Z",
+     "type": "authentication_success",
+     "user": "backup_user",
+     "ip": "203.0.113.100",
+     "host": "db-primary",
+     "msg": "Accepted password for backup_user from 192.0.2.200"
+    },
+    {
+     "t": "2026-01-15T02:12:15.000Z",
+     "type": "authentication_success",
+     "user": "john.doe",
+     "ip": "192.0.2.25",
+     "host": "workstation-01",
+     "msg": "Accepted password for john.doe from 203.0.113.100"
+    },
+    {
+     "t": "2026-01-16T21:01:31.000Z",
+     "type": "authentication_success",
+     "user": "henry.wilson",
+     "ip": "203.0.113.45",
+     "host": "cache-01",
+     "msg": "Accepted password for henry.wilson from 192.0.2.200"
+    },
+    {
+     "t": "2026-01-18T05:00:20.000Z",
+     "type": "authentication_success",
+     "user": "service_account",
+     "ip": "192.0.2.200",
+     "host": "gitlab-01",
+     "msg": "Accepted password for service_account from 198.51.100.25"
+    },
+    {
+     "t": "2026-01-18T03:56:37.000Z",
+     "type": "authentication_success",
+     "user": "service_account",
+     "ip": "198.51.100.25",
+     "host": "db-primary",
+     "msg": "Accepted password for service_account from 198.51.100.25"
+    },
+    {
+     "t": "2026-01-20T21:58:46.000Z",
+     "type": "authentication_success",
+     "user": "grace.lee",
+     "ip": "192.0.2.200",
+     "host": "server-01",
+     "msg": "Accepted password for grace.lee from 198.51.100.50"
+    },
+    {
+     "t": "2026-01-18T20:29:28.000Z",
+     "type": "authentication_success",
+     "user": "deploy-bot",
+     "ip": "192.0.2.50",
+     "host": "gitlab-01",
+     "msg": "Accepted password for deploy-bot from 192.0.2.200"
+    },
+    {
+     "t": "2026-01-21T02:08:58.000Z",
+     "type": "authentication_success",
+     "user": "monitoring",
+     "ip": "203.0.113.100",
+     "host": "cache-01",
+     "msg": "Accepted password for monitoring from 192.0.2.10"
+    },
+    {
+     "t": "2026-01-15T00:03:17.000Z",
+     "type": "authentication_success",
+     "user": "devops",
+     "ip": "192.0.2.10",
+     "host": "gitlab-01",
+     "msg": "Accepted password for devops from 192.0.2.10"
+    },
+    {
+     "t": "2026-01-18T03:51:03.000Z",
+     "type": "authentication_success",
+     "user": "frank.miller",
+     "ip": "192.0.2.50",
+     "host": "monitoring-01",
+     "msg": "Accepted password for frank.miller from 192.0.2.25"
+    },
+    {
+     "t": "2026-01-16T00:48:03.000Z",
+     "type": "authentication_success",
+     "user": "iris.taylor",
+     "ip": "192.0.2.100",
+     "host": "laptop-05",
+     "msg": "Accepted password for iris.taylor from 192.0.2.100"
+    },
+    {
+     "t": "2026-01-21T05:06:16.000Z",
+     "type": "authentication_success",
+     "user": "david.kim",
+     "ip": "192.0.2.200",
+     "host": "gitlab-01",
+     "msg": "Accepted password for david.kim from 192.0.2.100"
+    },
+    {
+     "t": "2026-01-18T06:37:18.000Z",
+     "type": "authentication_success",
+     "user": "deploy-bot",
+     "ip": "198.51.100.50",
+     "host": "db-replica",
+     "msg": "Accepted password for deploy-bot from 198.51.100.25"
+    },
+    {
+     "t": "2026-01-20T03:39:30.000Z",
+     "type": "authentication_success",
+     "user": "admin",
+     "ip": "203.0.113.100",
+     "host": "jenkins-01",
+     "msg": "Accepted password for admin from 192.0.2.25"
+    },
+    {
+     "t": "2026-01-17T21:57:23.000Z",
+     "type": "authentication_success",
+     "user": "alice.wong",
+     "ip": "203.0.113.45",
+     "host": "load-balancer",
+     "msg": "Accepted password for alice.wong from 192.0.2.25"
+    }
+   ],
+   "description": "Flags authentication activity outside normal business hours (08:00-18:00 UTC)"
+  }
+ ],
+ "trendsDay": {
+  "dates": [
+   "2026-01-15",
+   "2026-01-16",
+   "2026-01-17",
+   "2026-01-18",
+   "2026-01-19",
+   "2026-01-20",
+   "2026-01-21"
+  ],
+  "values": [
+   311,
+   206,
+   219,
+   303,
+   254,
+   231,
+   241
+  ]
+ },
+ "eventStats": {
+  "byType": [
+   {
+    "type": "authentication_success",
+    "count": 586
+   },
+   {
+    "type": "authentication_failure",
+    "count": 450
+   },
+   {
+    "type": "process_start",
+    "count": 371
+   },
+   {
+    "type": "file_access",
+    "count": 358
+   }
+  ],
+  "bySeverity": [
+   {
+    "severity": "low",
+    "count": 1099
+   },
+   {
+    "severity": "medium",
+    "count": 666
+   }
+  ],
+  "overTime": [
+   {
+    "period": "2026-01-15",
+    "count": 311
+   },
+   {
+    "period": "2026-01-16",
+    "count": 206
+   },
+   {
+    "period": "2026-01-17",
+    "count": 219
+   },
+   {
+    "period": "2026-01-18",
+    "count": 303
+   },
+   {
+    "period": "2026-01-19",
+    "count": 254
+   },
+   {
+    "period": "2026-01-20",
+    "count": 231
+   },
+   {
+    "period": "2026-01-21",
+    "count": 241
+   }
+  ]
+ },
+ "incidents": [
+  {
+   "title": "Brute force on admin",
+   "status": "under_investigation",
+   "severity": "high",
+   "createdAt": "2026-12-03T10:03:42.745Z"
+  }
+ ]
+}

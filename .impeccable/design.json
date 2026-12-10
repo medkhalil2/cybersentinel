@@ -1,0 +1,186 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-15T00:00:00.000Z",
+  "title": "Design System: CyberSentinel",
+  "extensions": {
+    "colorMeta": {
+      "brand-400": { "role": "primary", "displayName": "Deep Signal Teal", "canonical": "oklch(72% 0.15 175)", "tonalRamp": ["#e8faf8", "#bff2ec", "#86e1d2", "#4cd0b8", "#20c9a8", "#14b896", "#0e9478", "#0d745e", "#0e5e4d", "#0b4d3f", "#042e25"] },
+      "neutral-950": { "role": "neutral", "displayName": "Abyssal Navy", "canonical": "oklch(15% 0.02 240)", "tonalRamp": ["#f8fafc", "#f1f5f9", "#e2e8f0", "#cbd5e1", "#94a3b8", "#64748b", "#475569", "#334155", "#1e293b", "#0f172a", "#020617"] },
+      "success-500": { "role": "success", "displayName": "Resolved Green", "canonical": "oklch(65% 0.18 150)", "tonalRamp": ["#ecfdf5", "#d1fae5", "#a7f3d0", "#6ee7b7", "#34d399", "#10b981", "#059669", "#047857", "#065f46", "#064e3b"] },
+      "warning-500": { "role": "warning", "displayName": "Medium Amber", "canonical": "oklch(75% 0.18 85)", "tonalRamp": ["#fffbeb", "#fef3c7", "#fde68a", "#fcd34d", "#fbbf24", "#f59e0b", "#d97706", "#b45309", "#92400e", "#78350f"] },
+      "error-500": { "role": "error", "displayName": "Critical Red", "canonical": "oklch(60% 0.22 25)", "tonalRamp": ["#fef2f2", "#fee2e2", "#fecaca", "#fca5a5", "#f87171", "#ef4444", "#dc2626", "#b91c1c", "#991b1b", "#7f1d1d"] },
+      "info-500": { "role": "info", "displayName": "Info Blue", "canonical": "oklch(60% 0.22 260)", "tonalRamp": ["#eff6ff", "#dbeafe", "#bfdbfe", "#93c5fd", "#60a5fa", "#3b82f6", "#2563eb", "#1d4ed8", "#1e40af", "#1e3a8a"] },
+      "high-500": { "role": "high", "displayName": "High Orange", "canonical": "oklch(68% 0.2 45)", "tonalRamp": ["#fff7ed", "#ffedd5", "#fed7aa", "#fdba74", "#fb923c", "#f97316", "#ea580c", "#c2410c", "#9a3412", "#7c2d12"] },
+      "purple-500": { "role": "investigating", "displayName": "Investigating Purple", "canonical": "oklch(60% 0.25 295)", "tonalRamp": ["#faf5ff", "#f3e8ff", "#e9d5ff", "#d8b4fe", "#c084fc", "#a855f7", "#9333ea", "#7e22ce", "#6b21a8", "#581c87"] }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Hero headlines only — empty states, onboarding, landing" },
+      "headline": { "displayName": "Headline", "purpose": "Page titles, major section headers" },
+      "title": { "displayName": "Title", "purpose": "Card titles, dialog headers, subsection headers" },
+      "body": { "displayName": "Body", "purpose": "Base body text, table cells, form labels, paragraph copy" },
+      "label": { "displayName": "Label", "purpose": "Badge text, chip text, table headers, form field labels" },
+      "mono": { "displayName": "Mono", "purpose": "Code blocks, IDs, hashes, IPs, timestamps, rule expressions" }
+    },
+    "shadows": [
+      { "name": "card", "value": "0 4px 12px rgba(0,0,0,0.25), 0 2px 4px rgba(0,0,0,0.15)", "purpose": "Default card shadow, always present on cards" },
+      { "name": "elevated", "value": "0 12px 28px rgba(0,0,0,0.3), 0 4px 8px rgba(0,0,0,0.15)", "purpose": "Elevated cards, hovered interactive cards" },
+      { "name": "modal", "value": "0 24px 48px rgba(0,0,0,0.4), 0 8px 16px rgba(0,0,0,0.2)", "purpose": "Dialogs, drawers, full-screen overlays" },
+      { "name": "dropdown", "value": "0 8px 24px rgba(0,0,0,0.25), 0 2px 6px rgba(0,0,0,0.1)", "purpose": "Menus, selects, popovers" },
+      { "name": "tooltip", "value": "0 4px 12px rgba(0,0,0,0.25)", "purpose": "Tooltips only" },
+      { "name": "glow-sm", "value": "0 0 0 1px var(--accent-primary), 0 0 8px rgba(32,201,168,0.3)", "purpose": "Input focus, primary button focus" },
+      { "name": "glow-md", "value": "0 0 0 1px var(--accent-primary), 0 0 16px rgba(32,201,168,0.4)", "purpose": "Elevated card hover, primary button hover" },
+      { "name": "glow-lg", "value": "0 0 0 1px var(--accent-primary), 0 0 32px rgba(32,201,168,0.5)", "purpose": "Modal focus, critical alert highlight" }
+    ],
+    "motion": [
+      { "name": "ease-standard", "value": "cubic-bezier(0.4, 0, 0.2, 1)", "purpose": "Default easing for state transitions" },
+      { "name": "ease-out", "value": "cubic-bezier(0, 0, 0.2, 1)", "purpose": "Exponential deceleration for hover/lift" },
+      { "name": "ease-in-out", "value": "cubic-bezier(0.4, 0, 0.2, 1)", "purpose": "Symmetric transitions for modals/drawers" },
+      { "name": "fast", "value": "100ms", "purpose": "Color changes, border shifts, icon rotations" },
+      { "name": "normal", "value": "200ms", "purpose": "Standard state transitions (hover, focus, toggle)" },
+      { "name": "slow", "value": "300ms", "purpose": "Modal enter/exit, drawer slide, complex lifts" },
+      { "name": "slower", "value": "500ms", "purpose": "Page transitions, major state changes" }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px", "purpose": "Mobile landscape / small tablet" },
+      { "name": "md", "value": "768px", "purpose": "Tablet portrait — sidenav collapses, tables scroll" },
+      { "name": "lg", "value": "1024px", "purpose": "Desktop — full sidenav, multi-column layouts" },
+      { "name": "xl", "value": "1280px", "purpose": "Large desktop — comfortable dashboard grids" },
+      { "name": "2xl", "value": "1536px", "purpose": "Ultra-wide — max content width 1440px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Primary action — save, confirm, create, run detection. Teal fill, white text, 8px radius.",
+      "html": "<button class=\"mat-mdc-raised-button mat-primary\">RUN DETECTION</button>",
+      "css": ".mat-mdc-raised-button.mat-primary { --mdc-button-container-color: var(--accent-primary); --mdc-button-label-text-color: var(--fg-inverse); border-radius: var(--radius-button); padding: 12px 24px; font-weight: 500; font-size: 14px; } .mat-mdc-raised-button.mat-primary:hover:not(:disabled) { --mdc-button-container-color: var(--accent-secondary); }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Secondary action — cancel, back, close. Tertiary bg, primary text, border.",
+      "html": "<button class=\"mat-mdc-outlined-button\">CANCEL</button>",
+      "css": ".mat-mdc-outlined-button { --mdc-button-container-color: var(--bg-tertiary); --mdc-button-label-text-color: var(--fg-primary); --mdc-button-outlined-border-color: var(--border-primary); border-radius: var(--radius-button); padding: 12px 24px; font-weight: 500; font-size: 14px; } .mat-mdc-outlined-button:hover:not(:disabled) { --mdc-button-outlined-border-color: var(--accent-primary); --mdc-button-label-text-color: var(--accent-primary); }"
+    },
+    {
+      "name": "Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Standard content container — metrics, tables, forms, lists. Secondary bg, border, card shadow, 12px radius.",
+      "html": "<div class=\"mat-mdc-card\"><div class=\"card-header\">Title</div><div class=\"card-body\">Content</div></div>",
+      "css": ".mat-mdc-card { --mdc-card-container-color: var(--bg-secondary); --mdc-card-outlined-border-color: var(--border-primary); box-shadow: var(--shadow-card); border: 1px solid var(--border-primary); border-radius: var(--radius-card); } .mat-mdc-card:hover { border-color: var(--accent-border); } .card-header { padding: 16px 24px; border-bottom: 1px solid var(--border-primary); display: flex; align-items: center; justify-content: space-between; } .card-body { padding: 24px; }"
+    },
+    {
+      "name": "Elevated Card",
+      "kind": "card",
+      "refersTo": "card-elevated",
+      "description": "Prominent content — featured metrics, primary dashboards. Tertiary bg, emphasis border, elevated shadow.",
+      "html": "<div class=\"mat-mdc-card card-elevated\">Featured</div>",
+      "css": ".card-elevated { --mdc-card-container-color: var(--bg-tertiary); --mdc-card-outlined-border-color: var(--border-secondary); box-shadow: var(--shadow-elevated); }"
+    },
+    {
+      "name": "Input Field",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Text input, select, textarea. Tertiary bg, primary border, teal focus glow, 8px radius.",
+      "html": "<mat-form-field appearance=\"outline\"><mat-label>Search events</mat-label><input matInput placeholder=\"Filter by source, user, IP...\"></mat-form-field>",
+      "css": ".mat-mdc-form-field { --mat-form-field-container-color: var(--bg-tertiary); --mat-form-field-label-color: var(--fg-secondary); --mat-form-field-focused-label-color: var(--accent-primary); --mat-form-field-input-color: var(--fg-primary); --mat-form-field-outline-color: var(--border-primary); --mat-form-field-focused-outline-color: var(--accent-primary); --mat-form-field-error-color: var(--color-error-500); } .mat-mdc-form-field .mat-mdc-input-element { border-radius: var(--radius-input); padding: 10px 16px; font-size: 16px; }"
+    },
+    {
+      "name": "Status Badge",
+      "kind": "chip",
+      "refersTo": "badge-primary",
+      "description": "Semantic status indicator — severity, workflow state, rule type. Pill radius, 12% opacity bg, full-color text, 12px uppercase label.",
+      "html": "<span class=\"badge badge-critical\">CRITICAL</span>",
+      "css": ".badge { display: inline-flex; align-items: center; padding: 2px 8px; font-size: 12px; font-weight: 500; border-radius: 9999px; text-transform: uppercase; letter-spacing: 0.025em; line-height: 1; } .badge-critical { background: rgba(239, 68, 68, 0.12); color: #ef4444; } .badge-high { background: rgba(249, 115, 22, 0.12); color: #f97316; } .badge-medium { background: rgba(245, 158, 11, 0.12); color: #f59e0b; } .badge-low { background: rgba(32, 201, 168, 0.12); color: #20c9a8; } .badge-informational { background: rgba(59, 130, 246, 0.12); color: #3b82f6; } .badge-new { background: rgba(59, 130, 246, 0.12); color: #3b82f6; } .badge-acknowledged { background: rgba(245, 158, 11, 0.12); color: #f59e0b; } .badge-investigating { background: rgba(168, 85, 247, 0.12); color: #a855f7; } .badge-resolved { background: rgba(16, 185, 129, 0.12); color: #10b981; } .badge-false_positive { background: var(--border-primary); color: var(--fg-secondary); }"
+    },
+    {
+      "name": "Status Dot",
+      "kind": "custom",
+      "refersTo": "status-dot",
+      "description": "Inline severity/status indicator for tables, lists, headers. 8px circle with matching glow.",
+      "html": "<span class=\"status-dot status-dot-critical\"></span>",
+      "css": ".status-dot { display: inline-block; width: 8px; height: 8px; border-radius: 9999px; margin-right: 4px; } .status-dot-critical { background: #ef4444; box-shadow: 0 0 8px #ef4444; } .status-dot-high { background: #f97316; box-shadow: 0 0 8px #f97316; } .status-dot-medium { background: #f59e0b; box-shadow: 0 0 8px #f59e0b; } .status-dot-low { background: #20c9a8; box-shadow: 0 0 8px #20c9a8; } .status-dot-info { background: #3b82f6; box-shadow: 0 0 8px #3b82f6; } .status-dot-false_positive { background: #64748b; }"
+    },
+    {
+      "name": "Table",
+      "kind": "custom",
+      "refersTo": "table-wrapper",
+      "description": "Data-dense table with sticky header, hover rows, mono for IDs, badges for status. 8px wrapper radius, horizontal scroll.",
+      "html": "<div class=\"table-wrapper\"><table><thead><tr><th>Event ID</th><th>Severity</th><th>Source</th></tr></thead><tbody><tr><td><code>evt_abc123</code></td><td><span class=\"badge badge-critical\">CRITICAL</span></td><td>firewall</td></tr></tbody></table></div>",
+      "css": ".table-wrapper { overflow-x: auto; border-radius: var(--radius-md); border: 1px solid var(--border-primary); } .table-wrapper table { width: 100%; border-collapse: collapse; } .table-wrapper th, .table-wrapper td { padding: 8px 16px; text-align: left; border-bottom: 1px solid var(--border-primary); } .table-wrapper th { background: var(--bg-tertiary); font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--fg-secondary); white-space: nowrap; } .table-wrapper td { font-size: 14px; color: var(--fg-primary); } .table-wrapper tbody tr:hover { background: var(--bg-hover); } .table-wrapper code { font-family: var(--font-mono); font-size: 13px; }"
+    },
+    {
+      "name": "Dialog",
+      "kind": "custom",
+      "refersTo": "mat-mdc-dialog",
+      "description": "Modal dialog — confirmations, forms, detail views. Tertiary bg, 16px radius, modal shadow, max-width 560px.",
+      "html": "<mat-dialog><mat-dialog-title>Confirm Action</mat-dialog-title><mat-dialog-content>Are you sure?</mat-dialog-content><mat-dialog-actions><button mat-button>Cancel</button><button mat-raised-button color=\"primary\">Confirm</button></mat-dialog-actions></mat-dialog>",
+      "css": ".mat-mdc-dialog { --mdc-dialog-container-color: var(--bg-tertiary); --mdc-dialog-title-text-color: var(--fg-primary); --mdc-dialog-content-text-color: var(--fg-secondary); border-radius: var(--radius-modal); box-shadow: var(--shadow-modal); max-width: 560px; } .mat-mdc-dialog-title { padding: 16px 24px; border-bottom: 1px solid var(--border-primary); font-size: 20px; font-weight: 600; } .mat-mdc-dialog-content { padding: 24px; } .mat-mdc-dialog-actions { padding: 16px 24px; border-top: 1px solid var(--border-primary); background: var(--bg-tertiary); justify-content: flex-end; gap: 8px; }"
+    },
+    {
+      "name": "Sidenav",
+      "kind": "nav",
+      "refersTo": "mat-mdc-sidenav",
+      "description": "Fixed navigation rail — 280px expanded, 80px collapsed. Secondary bg, right border, teal active indicator.",
+      "html": "<mat-sidenav-container><mat-sidenav mode=\"side\" opened>Navigation</mat-sidenav><mat-sidenav-content>Main</mat-sidenav-content></mat-sidenav-container>",
+      "css": ".mat-mdc-sidenav-container { --mdc-sidenav-container-color: var(--bg-primary); } .mat-mdc-sidenav { --mdc-sidenav-container-color: var(--bg-secondary); border-right: 1px solid var(--border-primary); width: 280px; } .mat-mdc-sidenav.collapsed { width: 80px; } .mat-mdc-list-item { color: var(--fg-secondary); padding: 12px 16px; border-radius: var(--radius-md); margin: 4px 8px; } .mat-mdc-list-item:hover { color: var(--accent-primary); background: var(--accent-muted); } .mat-mdc-list-item.active { color: var(--accent-primary); background: var(--accent-muted); border-left: 3px solid var(--accent-primary); }"
+    },
+    {
+      "name": "Header / Toolbar",
+      "kind": "nav",
+      "refersTo": "mat-mdc-toolbar",
+      "description": "Fixed top bar — 64px, secondary bg, bottom border, title + actions.",
+      "html": "<mat-toolbar><span class=\"title\">CyberSentinel</span><span class=\"spacer\"></span><button mat-icon-button><mat-icon>notifications</mat-icon></button></mat-toolbar>",
+      "css": ".mat-mdc-toolbar { --mdc-toolbar-container-color: var(--bg-secondary); border-bottom: 1px solid var(--border-primary); height: 64px; } .title { font-size: 20px; font-weight: 600; color: var(--fg-primary); } .mat-mdc-icon-button { --mdc-icon-button-icon-color: var(--fg-secondary); } .mat-mdc-icon-button:hover { --mdc-icon-button-icon-color: var(--accent-primary); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Analyst's Darkroom",
+    "overview": "CyberSentinel's visual system is built for sustained focus under pressure. Like a photographic darkroom, it uses deep, near-black backgrounds to eliminate glare, a single precise accent color to highlight signal, and monospace typography for data that must be read exactly. Every pixel serves the analyst's workflow: ingest → triage → investigate → report.\n\nThe palette is intentionally restrained. A deep navy base (#020617) provides the canvas. A professional teal accent (#20c9a8) — not \"hacker green,\" not cyan — marks primary actions, links, and live signal. Status colors (critical, high, medium, low, info) are the only other hues, each tied to a specific severity level. Neutral grays handle everything else: text hierarchy, borders, surface layering.\n\nTypography pairs Inter (UI, readable at small sizes, excellent variable weights) with JetBrains Mono (code, timestamps, hashes, IDs — anything that demands character-by-character accuracy). The type scale is generous: 16px base, 1.5 line height, clear hierarchy from display (56px) down to caption (12px).",
+    "keyCharacteristics": [
+      "Dark-mode-first; light mode as courtesy override",
+      "Single accent color (teal #20c9a8) — rarity is the point",
+      "Data-dense but scannable: tables, cards, grids with consistent rhythm",
+      "Traceable: every alert links to source events; every color has a semantic meaning",
+      "Calm under pressure: no animation for animation's sake; motion only for state feedback"
+    ],
+    "rules": [
+      { "name": "The One Voice Rule", "body": "The primary accent (Deep Signal Teal #20c9a8) is used on ≤10% of any given screen. Its rarity is the point — it marks \"act now\" or \"live signal.\" Do not use it for decoration, backgrounds, or secondary emphasis.", "section": "colors" },
+      { "name": "The Semantic Color Rule", "body": "Status and severity colors are never decorative. They appear only on badges, status dots, alert rows, and inline indicators where they convey state. Never use --status-critical for a heading; never use --accent-primary for a success state.", "section": "colors" },
+      { "name": "The Neutral Layering Rule", "body": "Depth is created by stacking --bg-primary → --bg-secondary → --bg-tertiary → --bg-hover, not by shadows. Shadows are reserved for modal/dropdown elevation and interactive lift (card hover).", "section": "colors" },
+      { "name": "The Mono-for-Data Rule", "body": "Any value that must be read character-by-character (event IDs, correlation IDs, hashes, IPs, timestamps, rule expressions, JSON paths) uses JetBrains Mono. Never Inter.", "section": "typography" },
+      { "name": "The Label Tracking Rule", "body": "All-caps labels (badges, chips, table headers) use 0.025em letter-spacing and weight 500. Never weight 400; never no tracking.", "section": "typography" },
+      { "name": "The Hierarchy Cap Rule", "body": "Display and Headline appear at most once per screen. Title appears per card/section. Body is the workhorse.", "section": "typography" },
+      { "name": "The Flat-By-Default Rule", "body": "Surfaces are flat at rest (tonal layering only). Shadows appear only as a response to state: hover (card lift), elevation (modal/dropdown), focus (glow ring). No persistent shadows on static cards.", "section": "elevation" },
+      { "name": "The Glow-for-Focus Rule", "body": "Focus is always a teal glow (--glow-sm/--glow-md), never a heavy box-shadow. The accent color signals \"you are here\" without adding depth.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do use the 4px base unit for all spacing. Every margin, padding, gap, and dimension is a multiple of 4px.",
+      "Do reserve Deep Signal Teal (#20c9a8) for primary actions, focus rings, active navigation, and live signal indicators. Its scarcity is its power.",
+      "Do use JetBrains Mono for every ID, hash, IP, timestamp, rule expression, and code snippet. If a character could be confused (1/l/I, 0/O), it must be mono.",
+      "Do layer backgrounds tonally: --bg-primary → --bg-secondary → --bg-tertiary → --bg-hover. This is how depth works.",
+      "Do pair every status color with text and/or icon. Color is never the sole carrier of meaning.",
+      "Do use 12% opacity muted backgrounds for badges/chips with full-strength semantic text. This ensures contrast in both themes.",
+      "Do respect prefers-reduced-motion — all animations/transitions disable instantly.",
+      "Do keep focus visible: 2px solid teal, 2px offset, on every interactive element.",
+      "Do use semantic border radius: 8px (button/input), 12px (card), 16px (modal), pill (badge).",
+      "Do write all-caps labels at 12px, weight 500, 0.025em tracking (badges, chips, table headers)."
+    ],
+    "donts": [
+      "Don't use the primary accent for decoration, large backgrounds, or secondary emphasis. It marks \"act now\" — nothing else.",
+      "Don't use shadows on static cards. Shadows = state response (hover, modal, dropdown) or true elevation.",
+      "Don't use #00ff00 \"hacker green,\" #00ffff cyan, or bright #ff0000 red. The palette is professional teal, semantic orange/amber/blue/purple, and deep navy.",
+      "Don't use Inter for data that must be read character-by-character. That's what JetBrains Mono is for.",
+      "Don't invent new radius values. The scale (2, 4, 8, 12, 16, 24, pill) covers every need.",
+      "Don't use color-only status indicators. Every badge/dot has text; every table row has a badge.",
+      "Don't use animations for delight. Motion only for state feedback (fade, slide, glow).",
+      "Don't use bounce or elastic easing (cubic-bezier(0.34, 1.56, 0.64, 1) is banned). Use cubic-bezier(0.4, 0, 0.2, 1) (ease-out) or cubic-bezier(0, 0, 0.2, 1) (ease-out-expo).",
+      "Don't set fixed heights on content containers. Let content determine height; use min-height for skeleton loaders only.",
+      "Don't use the Rising Sun flag rays, Confederate battle flag, Nazi-era insignia, or any stylized variants as motifs, badges, or ornament. Neutral security/technology forms only."
+    ]
+  }
+}

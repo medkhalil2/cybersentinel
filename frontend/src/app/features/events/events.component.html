@@ -1,0 +1,139 @@
+<form class="bar" [formGroup]="filterForm" role="search" aria-label="Filter events" (submit)="$event.preventDefault()">
+  <div class="search">
+    <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="4.2"/><path d="m10.2 10.2 3 3"/></svg>
+    <input class="field" type="search" formControlName="search" placeholder="Search events" aria-label="Search events" />
+  </div>
+  <select class="field" formControlName="source" aria-label="Source">
+    <option value="">All sources</option>
+    @for (s of sources(); track s) { <option [value]="s">{{ s }}</option> }
+  </select>
+  <select class="field" formControlName="eventType" aria-label="Event type">
+    <option value="">All event types</option>
+    @for (t of eventTypes(); track t) { <option [value]="t">{{ humanize(t) }}</option> }
+  </select>
+  <select class="field" formControlName="severity" aria-label="Severity">
+    <option value="">All severities</option>
+    @for (s of severities; track s) { <option [value]="s">{{ humanize(s) }}</option> }
+  </select>
+  <input class="field mono w-user" formControlName="username" placeholder="Username" aria-label="Username" />
+  <input class="field mono w-ip" formControlName="sourceIp" placeholder="Source IP" aria-label="Source IP" />
+  <span class="date">
+    <input class="field mono" formControlName="startDate" [matDatepicker]="startPicker" placeholder="From" aria-label="From date" />
+    <button type="button" class="toggle" (click)="startPicker.open()" aria-label="Open start date picker">
+      <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="3.5" width="11" height="10" rx="1.5"/><path d="M2.5 6.5h11M5.5 2v3M10.5 2v3"/></svg>
+    </button>
+    <mat-datepicker #startPicker></mat-datepicker>
+  </span>
+  <span class="date">
+    <input class="field mono" formControlName="endDate" [matDatepicker]="endPicker" placeholder="To" aria-label="To date" />
+    <button type="button" class="toggle" (click)="endPicker.open()" aria-label="Open end date picker">
+      <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="3.5" width="11" height="10" rx="1.5"/><path d="M2.5 6.5h11M5.5 2v3M10.5 2v3"/></svg>
+    </button>
+    <mat-datepicker #endPicker></mat-datepicker>
+  </span>
+  @if (filtersActive) {
+    <button type="button" class="btn quiet" (click)="clearFilters()">Clear filters</button>
+  }
+  <span class="grow"></span>
+  <span class="count" aria-live="polite"><b class="mono">{{ totalEvents() }}</b> {{ totalEvents() === 1 ? 'event' : 'events' }}</span>
+</form>
+
+<div class="work" [class.open]="selectedEvent()">
+  <section class="list" aria-label="Events">
+    <div class="scroll" [attr.aria-busy]="isLoading()">
+      <table>
+        <thead>
+          <tr>
+            @for (c of columns; track c.key) {
+              <th scope="col" [class]="c.cls" [attr.aria-sort]="ariaSort(c.sort)">
+                @if (c.sort; as key) {
+                  <button type="button" class="sort" (click)="toggleSort(key)">
+                    {{ c.label }}
+                    <svg width="10" height="10" viewBox="0 0 10 10" fill="currentColor" aria-hidden="true" [class.on]="sortBy() === key">
+                      @if (sortBy() === key && sortOrder() === 'asc') { <path d="M5 2 9 7H1z"/> } @else { <path d="M5 8 1 3h8z"/> }
+                    </svg>
+                  </button>
+                } @else { {{ c.label }} }
+              </th>
+            }
+          </tr>
+        </thead>
+        <tbody>
+          @for (e of events(); track e._id) {
+            <tr tabindex="0" [attr.aria-selected]="e._id === selectedId()" (click)="select(e._id)"
+                (keydown.enter)="select(e._id)" (keydown.space)="$event.preventDefault(); select(e._id)">
+              <td class="c-time mono">{{ formatUtc(e.timestamp) }}</td>
+              <td class="c-sev"><span class="sev"><app-inv-glyph [value]="e.severity" [size]="13" />{{ humanize(e.severity) }}</span></td>
+              <td class="c-type" [title]="e.eventType">{{ humanize(e.eventType) }}</td>
+              <td class="c-src" [title]="e.source">{{ e.source }}</td>
+              <td class="c-user mono" [title]="e.username || ''">{{ e.username || '-' }}</td>
+              <td class="c-ip mono">{{ e.sourceIp || '-' }}</td>
+              <td class="c-host mono" [title]="e.hostname || ''">{{ e.hostname || '-' }}</td>
+              <td class="c-msg" [title]="e.message">{{ e.message }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+      @if (isLoading() && !events().length) {
+        <div class="state"><p>Loading events...</p></div>
+      } @else if (!events().length) {
+        <div class="state">
+          <strong>No events found</strong>
+          <span>{{ filtersActive ? 'Adjust or clear the filters.' : 'Import some log data to see events here.' }}</span>
+        </div>
+      }
+    </div>
+    <mat-paginator
+      [length]="totalEvents()"
+      [pageSize]="pageSize()"
+      [pageIndex]="currentPage() - 1"
+      [pageSizeOptions]="[10, 25, 50, 100]"
+      (page)="onPageChange($event)"
+      showFirstLastButtons
+      aria-label="Select page"></mat-paginator>
+  </section>
+
+  @if (selectedEvent(); as ev) {
+    <aside class="drawer" aria-label="Event detail">
+      <div class="dh">
+        <button type="button" class="icon-btn" aria-label="Previous event" [disabled]="selectedIndex() <= 0" (click)="step(-1)">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 10 4-4 4 4"/></svg>
+        </button>
+        <button type="button" class="icon-btn" aria-label="Next event" [disabled]="selectedIndex() >= events().length - 1" (click)="step(1)">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>
+        </button>
+        <span class="pos mono"><b>{{ selectedIndex() + 1 }}</b> / {{ events().length }}</span>
+        <button type="button" class="icon-btn close" aria-label="Close event detail" (click)="close()">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="m4 4 8 8M12 4l-8 8"/></svg>
+        </button>
+      </div>
+      <div class="dbody">
+        <h2 class="title">{{ humanize(ev.eventType) }}</h2>
+        <div class="tags">
+          <span class="chip"><app-inv-glyph [value]="ev.severity" [size]="13" />{{ humanize(ev.severity) }}</span>
+          <span class="chip plain">{{ ev.source }}</span>
+        </div>
+        <p class="message">{{ ev.message }}</p>
+
+        <dl class="props">
+          <div><dt>Time UTC</dt><dd class="mono">{{ formatUtc(ev.timestamp) }}</dd></div>
+          <div><dt>User</dt><dd class="mono">{{ ev.username || '-' }}</dd></div>
+          <div><dt>Source IP</dt><dd class="mono">{{ ev.sourceIp || '-' }}</dd></div>
+          <div><dt>Host</dt><dd class="mono">{{ ev.hostname || '-' }}</dd></div>
+          <div><dt>Event ID</dt><dd class="mono">{{ ev._id }}</dd></div>
+          @if (ev.importId) { <div><dt>Import ID</dt><dd class="mono">{{ ev.importId }}</dd></div> }
+          <div><dt>Ingested UTC</dt><dd class="mono">{{ formatUtc(ev.createdAt) }}</dd></div>
+          @if (ev.tags.length) {
+            <div><dt>Tags</dt><dd>@for (t of ev.tags; track t) { <span class="tag mono">{{ t }}</span> }</dd></div>
+          }
+        </dl>
+
+        <div class="rawh">
+          <h3>Raw event</h3>
+          <button type="button" class="btn" (click)="copyRaw()">Copy JSON</button>
+        </div>
+        <pre class="raw mono" tabindex="0" aria-label="Raw event JSON">{{ rawJson() }}</pre>
+      </div>
+    </aside>
+  }
+</div>

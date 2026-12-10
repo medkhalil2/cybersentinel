@@ -1,0 +1,150 @@
+<div class="bar">
+  <span class="date">
+    <input class="field mono" [(ngModel)]="startDate" [matDatepicker]="startPicker" placeholder="From" aria-label="Start date" />
+    <button type="button" class="toggle" (click)="startPicker.open()" aria-label="Open start date picker">
+      <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="3.5" width="11" height="10" rx="1.5"/><path d="M2.5 6.5h11M5.5 2v3M10.5 2v3"/></svg>
+    </button>
+    <mat-datepicker #startPicker></mat-datepicker>
+  </span>
+  <span class="to">to</span>
+  <span class="date">
+    <input class="field mono" [(ngModel)]="endDate" [matDatepicker]="endPicker" placeholder="To" aria-label="End date" />
+    <button type="button" class="toggle" (click)="endPicker.open()" aria-label="Open end date picker">
+      <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="3.5" width="11" height="10" rx="1.5"/><path d="M2.5 6.5h11M5.5 2v3M10.5 2v3"/></svg>
+    </button>
+    <mat-datepicker #endPicker></mat-datepicker>
+  </span>
+  <button type="button" class="btn" (click)="loadReport()" [disabled]="loading()">Load report</button>
+  <span class="grow"></span>
+  <button type="button" class="btn" (click)="exportCsv()" [disabled]="!reportData()">Export CSV</button>
+  <button type="button" class="btn" (click)="printReport()" [disabled]="!reportData() || printing()">
+    @if (printing()) { <mat-spinner diameter="16"></mat-spinner> }
+    Print
+  </button>
+  <button type="button" class="btn primary" (click)="generateReport()" [disabled]="generating()">
+    @if (generating()) { <mat-spinner diameter="16"></mat-spinner> }
+    Generate report
+  </button>
+</div>
+
+<ng-template #dist let-rows let-head="head" let-mono="mono">
+  <table class="dist">
+    <thead>
+      <tr><th scope="col">{{ head }}</th><th scope="col" class="bar-h"></th><th scope="col" class="num">Count</th><th scope="col" class="num">Share</th></tr>
+    </thead>
+    <tbody>
+      @for (r of rows; track r.label) {
+        <tr>
+          <td [class.mono]="mono">
+            @if (r.glyph) { <span class="lbl"><app-inv-glyph [value]="r.glyph" [size]="13" />{{ r.label }}</span> } @else { {{ r.label }} }
+          </td>
+          <td class="bar-c"><span class="meter" aria-hidden="true"><i [style.width.%]="(r.count / max(rows)) * 100"></i></span></td>
+          <td class="num mono">{{ r.count.toLocaleString('en-US') }}</td>
+          <td class="num mono">{{ total(rows) ? ((r.count / total(rows)) * 100).toFixed(1) : '0.0' }}%</td>
+        </tr>
+      } @empty {
+        <tr><td colspan="4" class="none">No data in this period.</td></tr>
+      }
+    </tbody>
+  </table>
+</ng-template>
+
+@if (loading() && !reportData()) {
+  <div class="state"><mat-spinner diameter="28"></mat-spinner><p>Generating report...</p></div>
+} @else if (reportData()) {
+  @let r = reportData()!;
+  <article class="paper" [attr.aria-busy]="loading()">
+    <header class="head">
+      <h1>Security report</h1>
+      <p class="meta">
+        Period
+        <span class="mono">{{ r.period.startDate ? formatUtcDate(r.period.startDate) : 'start of data' }}</span> to
+        <span class="mono">{{ r.period.endDate ? formatUtcDate(r.period.endDate) : 'now' }}</span> UTC.
+        Generated <span class="mono">{{ formatUtc(r.generatedAt) }}</span> UTC.
+      </p>
+    </header>
+
+    <section aria-labelledby="h-summary">
+      <h2 id="h-summary">Summary</h2>
+      <table class="kv">
+        <tbody>
+          @for (s of summaryRows(); track s.label) {
+            <tr><th scope="row">{{ s.label }}</th><td class="num mono">{{ s.value.toLocaleString('en-US') }}</td></tr>
+          }
+        </tbody>
+      </table>
+    </section>
+
+    <section aria-labelledby="h-events">
+      <h2 id="h-events">Events</h2>
+      <h3>By type</h3>
+      <ng-container [ngTemplateOutlet]="dist" [ngTemplateOutletContext]="{ $implicit: events().byType, head: 'Event type', mono: false }"></ng-container>
+      <h3>By source</h3>
+      <ng-container [ngTemplateOutlet]="dist" [ngTemplateOutletContext]="{ $implicit: events().bySource, head: 'Source', mono: false }"></ng-container>
+      <h3>By severity</h3>
+      <ng-container [ngTemplateOutlet]="dist" [ngTemplateOutletContext]="{ $implicit: events().bySeverity, head: 'Severity', mono: false }"></ng-container>
+      <h3>Top source IPs</h3>
+      <ng-container [ngTemplateOutlet]="dist" [ngTemplateOutletContext]="{ $implicit: events().topIps, head: 'Source IP', mono: true }"></ng-container>
+      <h3>Top users</h3>
+      <ng-container [ngTemplateOutlet]="dist" [ngTemplateOutletContext]="{ $implicit: events().topUsers, head: 'Username', mono: true }"></ng-container>
+    </section>
+
+    <section aria-labelledby="h-alerts">
+      <h2 id="h-alerts">Alerts</h2>
+      <h3>By severity</h3>
+      <ng-container [ngTemplateOutlet]="dist" [ngTemplateOutletContext]="{ $implicit: alerts().bySeverity, head: 'Severity', mono: false }"></ng-container>
+      <h3>By status</h3>
+      <ng-container [ngTemplateOutlet]="dist" [ngTemplateOutletContext]="{ $implicit: alerts().byStatus, head: 'Status', mono: false }"></ng-container>
+      <h3>Top triggered rules</h3>
+      <table class="dist">
+        <thead>
+          <tr><th scope="col">Rule</th><th scope="col">Severity</th><th scope="col" class="bar-h"></th><th scope="col" class="num">Alerts</th></tr>
+        </thead>
+        <tbody>
+          @for (t of alerts().topRules; track t._id) {
+            <tr>
+              <td>{{ t.name }}</td>
+              <td><span class="lbl"><app-inv-glyph [value]="t.severity" [size]="13" />{{ humanize(t.severity) }}</span></td>
+              <td class="bar-c"><span class="meter" aria-hidden="true"><i [style.width.%]="(t.count / topRuleMax()) * 100"></i></span></td>
+              <td class="num mono">{{ t.count.toLocaleString('en-US') }}</td>
+            </tr>
+          } @empty {
+            <tr><td colspan="4" class="none">No rules triggered in this period.</td></tr>
+          }
+        </tbody>
+      </table>
+    </section>
+
+    <section aria-labelledby="h-incidents">
+      <h2 id="h-incidents">Incidents</h2>
+      <h3>By status</h3>
+      <ng-container [ngTemplateOutlet]="dist" [ngTemplateOutletContext]="{ $implicit: incidents().byStatus, head: 'Status', mono: false }"></ng-container>
+      <h3>By severity</h3>
+      <ng-container [ngTemplateOutlet]="dist" [ngTemplateOutletContext]="{ $implicit: incidents().bySeverity, head: 'Severity', mono: false }"></ng-container>
+      <h3>Recent incidents</h3>
+      <table class="recent">
+        <thead>
+          <tr><th scope="col">Title</th><th scope="col">Severity</th><th scope="col">Status</th><th scope="col">Created UTC</th><th scope="col" class="num">Alerts</th></tr>
+        </thead>
+        <tbody>
+          @for (i of incidents().recent; track i._id) {
+            <tr>
+              <td class="title" [title]="i.title">{{ i.title }}</td>
+              <td><span class="lbl"><app-inv-glyph [value]="i.severity" [size]="13" />{{ humanize(i.severity) }}</span></td>
+              <td><span class="lbl"><app-inv-glyph [value]="i.status" [size]="13" />{{ humanize(i.status) }}</span></td>
+              <td class="mono">{{ formatUtcDate(i.createdAt) }}</td>
+              <td class="num mono">{{ i.alertIds?.length || 0 }}</td>
+            </tr>
+          } @empty {
+            <tr><td colspan="5" class="none">No incidents in this period.</td></tr>
+          }
+        </tbody>
+      </table>
+    </section>
+  </article>
+} @else {
+  <div class="state">
+    <strong>No report data</strong>
+    <span>Choose a date range and select Load report.</span>
+  </div>
+}
