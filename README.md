@@ -223,7 +223,7 @@ Next:
 
 ## License
 
-MIT License - released under the MIT License.
+MIT License - see [LICENSE](LICENSE) for details.
 
 ## Disclaimer
 
