@@ -69,3 +69,5 @@ screenshots/*.tmp.*
 # Backup files
 *.bak
 *.backup
+# Root build output
+/dist/
