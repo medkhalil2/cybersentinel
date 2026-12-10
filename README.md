@@ -105,6 +105,73 @@ CyberSentinel/
 └── docker-compose.yml
 ```
 
+## Getting Started
+
+### Prerequisites
+- Node.js 18+ and npm
+- MongoDB 6+ (local install, Docker, or Atlas) — or just Docker if you use the Docker option below
+
+### Option A: Docker (quickest)
+```bash
+git clone https://github.com/medkhalil2/cybersentinel.git
+cd cybersentinel
+cp .env.example .env      # set MONGO_ROOT_PASSWORD and JWT_SECRET (32+ chars)
+docker compose up -d --build
+docker compose logs app   # first-run admin password, if ADMIN_PASSWORD is empty
+```
+Open http://localhost:3000. For plain HTTP (no TLS) set `COOKIE_SECURE=false` in `.env`, otherwise login cookies are rejected. See [Deployment](docs/deployment.md) for HTTPS, proxies and backups.
+
+### Option B: Local development
+Run MongoDB first, for example:
+```bash
+docker run -d --name cs-mongo -p 27017:27017 \
+  -e MONGO_INITDB_ROOT_USERNAME=admin -e MONGO_INITDB_ROOT_PASSWORD=changeme mongo:7.0
+```
+
+**1. Backend** (http://localhost:3000)
+```bash
+cd backend
+npm install
+cp .env.example .env      # set MONGODB_URI and a JWT_SECRET of 32+ characters
+npm run dev
+```
+On first start with an empty database the backend creates an administrator and the built-in detection rules. Set `ADMIN_EMAIL` / `ADMIN_PASSWORD` in `backend/.env`, or read the generated password from the backend console output.
+
+Optional demo data (development only, **deletes all users and rules**; creates `admin@cybersentinel.local` / `AdminPass123!`):
+```bash
+npm run db:seed
+```
+
+**2. Frontend** (http://localhost:4200)
+```bash
+cd frontend
+npm install
+npm start
+```
+The dev server proxies `/api` and `/health` to the backend on port 3000 (`frontend/proxy.conf.json`).
+
+### First steps
+1. Sign in as the administrator.
+2. Open **Imports** and upload a file from `sample-data/` (e.g. `brute-force-attack.jsonl`).
+3. Review the generated **Alerts**, open an **Incident**, and generate a **Report**.
+
+## Environment Variables
+
+Docker: `.env.example` in the repo root. Local backend: `backend/.env.example`.
+
+| Variable | Purpose |
+|----------|---------|
+| `MONGODB_URI` | MongoDB connection string (local dev) |
+| `MONGO_ROOT_PASSWORD` | MongoDB root password (Docker) |
+| `JWT_SECRET` | Token signing secret, 32+ random characters (`openssl rand -hex 32`) |
+| `ADMIN_EMAIL` / `ADMIN_PASSWORD` | First-run administrator; password is generated if empty |
+| `CORS_ORIGIN` | Allowed browser origin |
+| `COOKIE_SECURE` | Set `false` only when serving over plain HTTP |
+| `TRUST_PROXY` | Proxy hops to trust behind nginx/Traefik |
+| `AI_API_URL` / `AI_API_KEY` / `AI_MODEL` | Optional OpenAI-compatible endpoint for AI summaries |
+
+Never commit `.env` files; they are git-ignored.
+
 ## Sample Data
 
 Synthetic authentication events are available in `sample-data/`:
